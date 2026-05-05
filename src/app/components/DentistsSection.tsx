@@ -5,51 +5,51 @@ import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
 import ToothDecoration from './ToothDecoration';
 import Link from 'next/link';
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslations } from '@/lib/i18n';
 
 const dentists = [
-{
-  slug: 'dr-mei-lin-tan',
-  name: 'Dr. Mei Lin Tan',
-  title: 'Principal Dentist & Oral Surgeon',
-  speciality: 'Implants & Complex Extractions',
-  experience: '18 years',
-  education: 'NUS Faculty of Dentistry, M.Orth RCS Edinburgh',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b53539c0-1766927211204.png",
-  tags: ['Implants', 'Surgery']
-},
-{
-  slug: 'dr-rajesh-nair',
-  name: 'Dr. Rajesh Nair',
-  title: 'Specialist in Orthodontics',
-  speciality: 'Invisalign & Braces',
-  experience: '12 years',
-  education: 'University of Melbourne, MFDS RCS Ireland',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_11ce2eaf1-1763301520465.png",
-  tags: ['Invisalign', 'Orthodontics']
-},
-{
-  slug: 'dr-sarah-lim',
-  name: 'Dr. Sarah Lim',
-  title: 'Cosmetic & Restorative Dentist',
-  speciality: 'Whitening & Veneers',
-  experience: '9 years',
-  education: 'King\'s College London, GDC Registered',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1e251a936-1763297595618.png",
-  tags: ['Cosmetic', 'Veneers']
-},
-{
-  slug: 'dr-james-wong',
-  name: 'Dr. James Wong',
-  title: 'Paediatric & Family Dentist',
-  speciality: 'Children & Family Care',
-  experience: '11 years',
-  education: 'NUS, Diploma in Child Dental Health',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_13e95719b-1777707989643.png",
-  tags: ['Paediatric', 'Family']
-}];
-
+  {
+    slug: 'dr-mei-lin-tan',
+    name: 'Dr. Mei Lin Tan',
+    title: 'Principal Dentist & Oral Surgeon',
+    experience: '18 years',
+    education: 'NUS Faculty of Dentistry, M.Orth RCS Edinburgh',
+    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1b53539c0-1766927211204.png',
+    tags: ['Implants', 'Surgery'],
+  },
+  {
+    slug: 'dr-rajesh-nair',
+    name: 'Dr. Rajesh Nair',
+    title: 'Specialist in Orthodontics',
+    experience: '12 years',
+    education: 'University of Melbourne, MFDS RCS Ireland',
+    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_12ba666c3-1763296753231.png',
+    tags: ['Invisalign', 'Orthodontics'],
+  },
+  {
+    slug: 'dr-sarah-lim',
+    name: 'Dr. Sarah Lim',
+    title: 'Cosmetic & Restorative Dentist',
+    experience: '9 years',
+    education: "King's College London, GDC Registered",
+    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_1a7c096b0-1763295573706.png',
+    tags: ['Cosmetic', 'Veneers'],
+  },
+  {
+    slug: 'dr-james-wong',
+    name: 'Dr. James Wong',
+    title: 'Paediatric & Family Dentist',
+    experience: '11 years',
+    education: 'NUS, Diploma in Child Dental Health',
+    image: 'https://img.rocket.new/generatedImages/rocket_gen_img_17ecaac96-1777955294142.png',
+    tags: ['Paediatric', 'Family'],
+  },
+];
 
 export default function DentistsSection() {
+  const { language } = useLanguage();
+  const t = getTranslations(language);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -100,15 +100,15 @@ export default function DentistsSection() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
           <div>
             <span className="text-xs font-bold uppercase tracking-[0.3em] text-accent mb-4 block">
-              Our Team
+              {t.dentists.sectionLabel}
             </span>
             <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-bold tracking-tighter text-primary leading-[1.05]">
-              Dentists who
-              <span className="font-serif italic text-accent"> listen.</span>
+              {t.dentists.heading1}
+              <span className="font-serif italic text-accent"> {t.dentists.headingItalic}</span>
             </h2>
           </div>
           <p className="text-muted-foreground text-base font-medium max-w-sm leading-relaxed border-l-2 border-accent/30 pl-4">
-            Every dentist on our team is registered with the Singapore Dental Council and committed to continuous education.
+            {t.dentists.subheading}
           </p>
         </div>
 
@@ -160,7 +160,7 @@ export default function DentistsSection() {
 
                 <div className="mt-4 w-full flex items-center justify-center gap-2 py-2.5 rounded-2xl border border-border text-xs font-bold text-primary group-hover:bg-primary group-hover:text-white group-hover:border-primary transition-all duration-200">
                   <Icon name="UserCircleIcon" size={14} />
-                  View Profile
+                  {t.dentists.viewProfile}
                 </div>
               </div>
             </Link>

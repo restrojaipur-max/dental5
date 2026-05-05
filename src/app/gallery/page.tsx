@@ -6,6 +6,8 @@ import Footer from '@/components/Footer';
 import ToothDecoration from '@/app/components/ToothDecoration';
 import AppImage from '@/components/ui/AppImage';
 import Icon from '@/components/ui/AppIcon';
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslations } from '@/lib/i18n';
 
 interface Transformation {
   id: number;
@@ -54,8 +56,8 @@ const transformations: Transformation[] = [
   treatment: 'Porcelain Veneers',
   category: 'Veneers',
   duration: '2 weeks',
-  beforeImage: "https://img.rocket.new/generatedImages/rocket_gen_img_138245a18-1766610752477.png",
-  afterImage: "https://img.rocket.new/generatedImages/rocket_gen_img_138245a18-1766610752477.png",
+  beforeImage: "https://img.rocket.new/generatedImages/rocket_gen_img_10c8d3521-1766774074195.png",
+  afterImage: "https://img.rocket.new/generatedImages/rocket_gen_img_10c8d3521-1766774074195.png",
   beforeAlt: 'Patient C before porcelain veneers showing chipped and uneven front teeth',
   afterAlt: 'Patient C after porcelain veneers showing perfectly shaped and aligned smile',
   description: 'Eight ultra-thin porcelain veneers crafted to correct chips, gaps, and discolouration for a Hollywood smile.',
@@ -80,8 +82,8 @@ const transformations: Transformation[] = [
   treatment: 'Composite Bonding',
   category: 'Restorations',
   duration: '1 day',
-  beforeImage: "https://img.rocket.new/generatedImages/rocket_gen_img_1ac0f7062-1768179955958.png",
-  afterImage: "https://img.rocket.new/generatedImages/rocket_gen_img_1ac0f7062-1768179955958.png",
+  beforeImage: "https://img.rocket.new/generatedImages/rocket_gen_img_10c8d3521-1766774074195.png",
+  afterImage: "https://img.rocket.new/generatedImages/rocket_gen_img_10c8d3521-1766774074195.png",
   beforeAlt: 'Patient E before composite bonding showing cracked and worn front teeth',
   afterAlt: 'Patient E after composite bonding showing repaired and natural-looking teeth',
   description: 'Same-day composite bonding to repair cracked, worn, and chipped teeth with colour-matched resin.',
@@ -102,8 +104,6 @@ const transformations: Transformation[] = [
 }];
 
 
-const categories = ['All', 'Implants', 'Whitening', 'Veneers', 'Orthodontics', 'Restorations', 'Gum Care'];
-
 const categoryColors: Record<string, string> = {
   Implants: 'bg-blue-100 text-blue-800',
   Whitening: 'bg-yellow-100 text-yellow-800',
@@ -114,7 +114,7 @@ const categoryColors: Record<string, string> = {
 };
 
 // ─── Interactive Before/After Slider ────────────────────────────────────────
-function BeforeAfterSlider({ item }: {item: Transformation;}) {
+function BeforeAfterSlider({ item, beforeLabel = 'BEFORE', afterLabel = 'AFTER', dragHint = '← Drag to compare →' }: {item: Transformation; beforeLabel?: string; afterLabel?: string; dragHint?: string;}) {
   const [sliderPos, setSliderPos] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -177,7 +177,7 @@ function BeforeAfterSlider({ item }: {item: Transformation;}) {
         
         {/* After label */}
         <div className="absolute bottom-3 right-3 bg-accent text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-          AFTER
+          {afterLabel}
         </div>
       </div>
 
@@ -194,7 +194,7 @@ function BeforeAfterSlider({ item }: {item: Transformation;}) {
         
         {/* Before label */}
         <div className="absolute bottom-3 left-3 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
-          BEFORE
+          {beforeLabel}
         </div>
       </div>
 
@@ -220,7 +220,7 @@ function BeforeAfterSlider({ item }: {item: Transformation;}) {
       {sliderPos === 50 && !isDragging &&
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div className="bg-black/30 backdrop-blur-sm text-white text-xs font-semibold px-4 py-2 rounded-full animate-pulse">
-            ← Drag to compare →
+            {dragHint}
           </div>
         </div>
       }
@@ -229,7 +229,7 @@ function BeforeAfterSlider({ item }: {item: Transformation;}) {
 }
 
 // ─── Gallery Card ────────────────────────────────────────────────────────────
-function GalleryCard({ item, index }: {item: Transformation;index: number;}) {
+function GalleryCard({ item, index, beforeLabel, afterLabel, dragHint }: {item: Transformation; index: number; beforeLabel?: string; afterLabel?: string; dragHint?: string;}) {
   const [visible, setVisible] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
@@ -254,7 +254,7 @@ function GalleryCard({ item, index }: {item: Transformation;index: number;}) {
       
       {/* Slider */}
       <div className="p-4 pb-0">
-        <BeforeAfterSlider item={item} />
+        <BeforeAfterSlider item={item} beforeLabel={beforeLabel} afterLabel={afterLabel} dragHint={dragHint} />
       </div>
 
       {/* Info */}
@@ -290,17 +290,27 @@ function GalleryCard({ item, index }: {item: Transformation;index: number;}) {
 
 // ─── Page ────────────────────────────────────────────────────────────────────
 export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState('All');
+  const { language } = useLanguage();
+  const t = getTranslations(language);
+
+  const [activeCategory, setActiveCategory] = useState(t.gallery.filterAll);
   const [visibleHero, setVisibleHero] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setVisibleHero(true), 100);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setVisibleHero(true), 100);
+    return () => clearTimeout(timer);
   }, []);
 
-  const filtered = activeCategory === 'All' ?
-  transformations :
-  transformations.filter((t) => t.category === activeCategory);
+  // Reset active category when language changes
+  useEffect(() => {
+    setActiveCategory(t.gallery.filterAll);
+  }, [language, t.gallery.filterAll]);
+
+  const categories = [t.gallery.filterAll, 'Implants', 'Whitening', 'Veneers', 'Orthodontics', 'Restorations', 'Gum Care'];
+
+  const filtered = activeCategory === t.gallery.filterAll
+    ? transformations
+    : transformations.filter((item) => item.category === activeCategory);
 
   return (
     <div className="min-h-screen bg-background overflow-x-hidden">
@@ -309,72 +319,49 @@ export default function GalleryPage() {
 
       {/* ── Hero ── */}
       <section className="relative pt-32 pb-20 overflow-hidden">
-        {/* Animated blobs */}
         <div className="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full opacity-10 blob-1"
-        style={{ background: 'radial-gradient(circle, #4ABFB5 0%, #1A3C5E 70%)' }} />
+          style={{ background: 'radial-gradient(circle, #4ABFB5 0%, #1A3C5E 70%)' }} />
         <div className="absolute -bottom-20 -right-20 w-[400px] h-[400px] rounded-full opacity-10 blob-2"
-        style={{ background: 'radial-gradient(circle, #1A3C5E 0%, #4ABFB5 70%)' }} />
+          style={{ background: 'radial-gradient(circle, #1A3C5E 0%, #4ABFB5 70%)' }} />
 
         <div className="max-w-5xl mx-auto px-4 relative z-10 text-center">
-          {/* Eyebrow */}
           <div
             className="inline-flex items-center gap-2 bg-accent/10 border border-accent/20 text-accent px-5 py-2 rounded-full text-sm font-semibold mb-6"
             style={{ opacity: visibleHero ? 1 : 0, transform: visibleHero ? 'translateY(0)' : 'translateY(16px)', transition: 'all 0.6s cubic-bezier(0.22,1,0.36,1)' }}>
-            
             <Icon name="SparklesIcon" size={16} />
             Real Patient Results
           </div>
 
           <h1
             className="text-4xl sm:text-5xl md:text-6xl font-bold text-primary mb-6 leading-tight"
-            style={{
-              fontFamily: 'var(--font-fraunces)',
-              opacity: visibleHero ? 1 : 0,
-              transform: visibleHero ? 'translateY(0)' : 'translateY(24px)',
-              transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s'
-            }}>
-            
-            Smile{' '}
+            style={{ fontFamily: 'var(--font-fraunces)', opacity: visibleHero ? 1 : 0, transform: visibleHero ? 'translateY(0)' : 'translateY(24px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1) 0.1s' }}>
             <span className="relative inline-block">
-              <span className="relative z-10 text-accent">Transformations</span>
+              <span className="relative z-10 text-accent">{t.gallery.title}</span>
               <svg className="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M2 8 Q100 2 198 8" stroke="#4ABFB5" strokeWidth="3" strokeLinecap="round" fill="none" />
               </svg>
             </span>
-            <br />Gallery
           </h1>
 
           <p
             className="text-foreground/60 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed"
-            style={{
-              opacity: visibleHero ? 1 : 0,
-              transform: visibleHero ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1) 0.2s'
-            }}>
-            
-            Drag the slider on each photo to reveal the remarkable difference our treatments make.
-            Every smile tells a story of renewed confidence.
+            style={{ opacity: visibleHero ? 1 : 0, transform: visibleHero ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1) 0.2s' }}>
+            {t.gallery.subtitle}
           </p>
 
-          {/* Stats row */}
           <div
             className="flex flex-wrap justify-center gap-6 mt-10"
-            style={{
-              opacity: visibleHero ? 1 : 0,
-              transform: visibleHero ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1) 0.3s'
-            }}>
-            
+            style={{ opacity: visibleHero ? 1 : 0, transform: visibleHero ? 'translateY(0)' : 'translateY(20px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1) 0.3s' }}>
             {[
-            { value: '2,400+', label: 'Smiles Transformed' },
-            { value: '6', label: 'Treatment Types' },
-            { value: '98%', label: 'Patient Satisfaction' }].
-            map((stat) =>
-            <div key={stat.label} className="bg-white/80 backdrop-blur-sm border border-border rounded-2xl px-6 py-4 shadow-sm">
+              { value: '2,400+', label: 'Smiles Transformed' },
+              { value: '6', label: 'Treatment Types' },
+              { value: '98%', label: 'Patient Satisfaction' },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-white/80 backdrop-blur-sm border border-border rounded-2xl px-6 py-4 shadow-sm">
                 <div className="text-2xl font-bold text-primary" style={{ fontFamily: 'var(--font-fraunces)' }}>{stat.value}</div>
                 <div className="text-muted-foreground text-sm mt-0.5">{stat.label}</div>
               </div>
-            )}
+            ))}
           </div>
         </div>
       </section>
@@ -383,24 +370,23 @@ export default function GalleryPage() {
       <section className="sticky top-[72px] z-30 bg-background/90 backdrop-blur-xl border-b border-border py-4 shadow-sm">
         <div className="max-w-6xl mx-auto px-4">
           <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-hide">
-            {categories.map((cat) =>
-            <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`flex-shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
-              activeCategory === cat ?
-              'bg-primary text-white shadow-md scale-105' :
-              'bg-white text-foreground/70 border border-border hover:border-primary/30 hover:text-primary hover:bg-secondary/50'}`
-              }>
-              
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`flex-shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
+                  activeCategory === cat
+                    ? 'bg-primary text-white shadow-md scale-105'
+                    : 'bg-white text-foreground/70 border border-border hover:border-primary/30 hover:text-primary hover:bg-secondary/50'
+                }`}>
                 {cat}
-                {cat !== 'All' &&
-              <span className={`ml-1.5 text-xs ${activeCategory === cat ? 'opacity-70' : 'opacity-50'}`}>
-                    ({transformations.filter((t) => t.category === cat).length})
+                {cat !== t.gallery.filterAll && (
+                  <span className={`ml-1.5 text-xs ${activeCategory === cat ? 'opacity-70' : 'opacity-50'}`}>
+                    ({transformations.filter((item) => item.category === cat).length})
                   </span>
-              }
+                )}
               </button>
-            )}
+            ))}
           </div>
         </div>
       </section>
@@ -408,33 +394,30 @@ export default function GalleryPage() {
       {/* ── Gallery Grid ── */}
       <section className="py-16 px-4">
         <div className="max-w-6xl mx-auto">
-          {/* Results count */}
           <div className="flex items-center justify-between mb-8">
             <p className="text-muted-foreground text-sm">
               Showing <span className="font-semibold text-primary">{filtered.length}</span> transformation{filtered.length !== 1 ? 's' : ''}
-              {activeCategory !== 'All' && <span> in <span className="font-semibold text-accent">{activeCategory}</span></span>}
+              {activeCategory !== t.gallery.filterAll && <span> in <span className="font-semibold text-accent">{activeCategory}</span></span>}
             </p>
             <div className="flex items-center gap-2 text-muted-foreground text-xs">
               <Icon name="CursorArrowRaysIcon" size={14} />
-              <span>Drag sliders to compare</span>
+              <span>{t.gallery.dragToCompare}</span>
             </div>
           </div>
 
-          {/* Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filtered.map((item, i) =>
-            <GalleryCard key={item.id} item={item} index={i} />
-            )}
+            {filtered.map((item, i) => (
+              <GalleryCard key={item.id} item={item} index={i} beforeLabel={t.gallery.before} afterLabel={t.gallery.after} dragHint={t.gallery.dragToCompare} />
+            ))}
           </div>
 
-          {/* Empty state */}
-          {filtered.length === 0 &&
-          <div className="text-center py-24">
+          {filtered.length === 0 && (
+            <div className="text-center py-24">
               <div className="text-6xl mb-4">🦷</div>
               <h3 className="text-xl font-bold text-primary mb-2">No results found</h3>
               <p className="text-muted-foreground">Try selecting a different treatment category.</p>
             </div>
-          }
+          )}
         </div>
       </section>
 
@@ -444,12 +427,10 @@ export default function GalleryPage() {
           <div
             className="relative overflow-hidden rounded-3xl p-10 md:p-14 text-center"
             style={{ background: 'linear-gradient(135deg, #1A3C5E 0%, #0F2A42 50%, #1A3C5E 100%)' }}>
-            
-            {/* Decorative blobs */}
             <div className="absolute top-0 right-0 w-64 h-64 rounded-full opacity-10 blob-1"
-            style={{ background: 'radial-gradient(circle, #4ABFB5, transparent)' }} />
+              style={{ background: 'radial-gradient(circle, #4ABFB5, transparent)' }} />
             <div className="absolute bottom-0 left-0 w-48 h-48 rounded-full opacity-10 blob-2"
-            style={{ background: 'radial-gradient(circle, #4ABFB5, transparent)' }} />
+              style={{ background: 'radial-gradient(circle, #4ABFB5, transparent)' }} />
 
             <div className="relative z-10">
               <div className="inline-flex items-center gap-2 bg-accent/20 text-accent border border-accent/30 px-4 py-2 rounded-full text-sm font-semibold mb-6">
@@ -464,18 +445,15 @@ export default function GalleryPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a
-                  href="#contact"
-                  onClick={(e) => {e.preventDefault();window.location.href = '/#contact';}}
+                  href="/#contact"
                   className="inline-flex items-center justify-center gap-2 bg-accent text-white px-8 py-4 rounded-full font-bold text-base hover:bg-accent/90 transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-accent/30">
-                  
                   <Icon name="CalendarDaysIcon" size={18} />
-                  Book Consultation
+                  {t.nav.bookAppointment}
                 </a>
                 <a
                   href="/dentists/dr-mei-lin-tan"
                   className="inline-flex items-center justify-center gap-2 bg-white/10 text-white border border-white/20 px-8 py-4 rounded-full font-bold text-base hover:bg-white/20 transition-all duration-200">
-                  
-                  Meet Our Dentists
+                  {t.nav.dentists}
                   <Icon name="ArrowRightIcon" size={18} />
                 </a>
               </div>
@@ -485,6 +463,6 @@ export default function GalleryPage() {
       </section>
 
       <Footer />
-    </div>);
-
+    </div>
+  );
 }

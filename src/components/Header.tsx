@@ -3,52 +3,46 @@
 import React, { useState, useEffect, useRef } from 'react';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
-
-interface DropdownItem {
-  label: string;
-  href: string;
-}
-
-interface NavItem {
-  label: string;
-  href?: string;
-  dropdown?: DropdownItem[];
-}
-
-const navItems: NavItem[] = [
-  {
-    label: 'Services',
-    dropdown: [
-      { label: 'Same Day Restorations', href: '/services/same-day-restorations' },
-      { label: 'Teledentistry', href: '/services/teledentistry' },
-      { label: 'Teeth Whitening', href: '/services/teeth-whitening' },
-      { label: 'Invisalign', href: '/services/invisalign' },
-      { label: 'Dental Implants', href: '/services/dental-implants' },
-    ],
-  },
-  {
-    label: 'Dentists',
-    dropdown: [
-      { label: 'Dr. Mei Lin Tan', href: '/dentists/dr-mei-lin-tan' },
-      { label: 'Dr. Rajesh Nair', href: '/dentists/dr-rajesh-nair' },
-      { label: 'Dr. Sarah Lim', href: '/dentists/dr-sarah-lim' },
-      { label: 'Dr. James Wong', href: '/dentists/dr-james-wong' },
-    ],
-  },
-  {
-    label: 'About Us',
-    dropdown: [
-      { label: 'Our Story', href: '/about-us/our-story' },
-      { label: 'Our Technology', href: '/about-us/our-technology' },
-    ],
-  },
-  {
-    label: 'Gallery',
-    href: '/gallery',
-  },
-];
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslations, SUPPORTED_LANGUAGES } from '@/lib/i18n';
 
 export default function Header() {
+  const { language, setLanguage } = useLanguage();
+  const t = getTranslations(language);
+
+  const navItems = [
+    {
+      label: t.nav.services,
+      dropdown: [
+        { label: t.nav.sameDayRestorations, href: '/services/same-day-restorations' },
+        { label: t.nav.teledentistry, href: '/services/teledentistry' },
+        { label: t.nav.teethWhitening, href: '/services/teeth-whitening' },
+        { label: t.nav.invisalign, href: '/services/invisalign' },
+        { label: t.nav.dentalImplants, href: '/services/dental-implants' },
+      ],
+    },
+    {
+      label: t.nav.dentists,
+      dropdown: [
+        { label: 'Dr. Mei Lin Tan', href: '/dentists/dr-mei-lin-tan' },
+        { label: 'Dr. Rajesh Nair', href: '/dentists/dr-rajesh-nair' },
+        { label: 'Dr. Sarah Lim', href: '/dentists/dr-sarah-lim' },
+        { label: 'Dr. James Wong', href: '/dentists/dr-james-wong' },
+      ],
+    },
+    {
+      label: t.nav.aboutUs,
+      dropdown: [
+        { label: t.nav.ourStory, href: '/about-us/our-story' },
+        { label: t.nav.ourTechnology, href: '/about-us/our-technology' },
+      ],
+    },
+    {
+      label: t.nav.gallery,
+      href: '/gallery',
+    },
+  ];
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -179,14 +173,32 @@ export default function Header() {
               ))}
             </div>
 
-            {/* CTA + Hamburger */}
+            {/* CTA + Language Switcher + Hamburger */}
             <div className="flex items-center gap-2">
+              {/* Language Switcher */}
+              <div className="hidden sm:flex items-center gap-0.5 bg-secondary/60 rounded-full p-0.5">
+                {SUPPORTED_LANGUAGES.map((lang) => (
+                  <button
+                    key={lang.code}
+                    onClick={() => setLanguage(lang.code)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                      language === lang.code
+                        ? 'bg-primary text-white shadow-sm'
+                        : 'text-foreground/60 hover:text-primary'
+                    }`}
+                    aria-label={`Switch to ${lang.label}`}
+                  >
+                    {lang.label}
+                  </button>
+                ))}
+              </div>
+
               <a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
                 className="hidden sm:flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-full text-sm font-bold hover:bg-primary/90 transition-all duration-200 hover:scale-105 active:scale-95"
               >
-                Book Appointment
+                {t.nav.bookAppointment}
               </a>
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -212,6 +224,22 @@ export default function Header() {
       {mobileOpen && (
         <div className="fixed top-0 left-0 right-0 z-40 mobile-menu-open md:hidden">
           <div className="bg-white/95 backdrop-blur-xl border-b border-border shadow-xl pt-24 pb-6 px-4">
+            {/* Mobile Language Switcher */}
+            <div className="flex items-center gap-2 px-4 mb-4">
+              {SUPPORTED_LANGUAGES.map((lang) => (
+                <button
+                  key={lang.code}
+                  onClick={() => setLanguage(lang.code)}
+                  className={`px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 border ${
+                    language === lang.code
+                      ? 'bg-primary text-white border-primary' :'text-foreground/60 border-border hover:text-primary'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              ))}
+            </div>
+
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
                 <div key={item.label}>
@@ -248,7 +276,7 @@ export default function Header() {
                         <button
                           key={sub.label}
                           onClick={() => handleNavClick(sub.href)}
-                          className="w-full text-left px-4 py-3 text-sm font-medium text-muted-foreground hover:text-primary hover:bg-secondary/40 rounded-xl transition-colors"
+                          className="w-full text-left px-4 py-3 text-sm font-medium text-foreground/70 hover:text-primary hover:bg-secondary/40 rounded-xl transition-colors"
                         >
                           {sub.label}
                         </button>
@@ -257,15 +285,14 @@ export default function Header() {
                   )}
                 </div>
               ))}
-              <div className="mt-4 pt-4 border-t border-border">
-                <a
-                  href="#contact"
-                  onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-                  className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-4 rounded-2xl text-base font-bold hover:bg-primary/90 transition-all"
-                >
-                  Book Appointment
-                </a>
-              </div>
+
+              <a
+                href="#contact"
+                onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); setMobileOpen(false); }}
+                className="mt-3 flex items-center justify-center gap-2 bg-primary text-white px-6 py-3.5 rounded-xl text-base font-bold hover:bg-primary/90 transition-colors"
+              >
+                {t.nav.bookAppointment}
+              </a>
             </div>
           </div>
         </div>
