@@ -1,23 +1,41 @@
+'use client';
+
 import React from 'react';
 import AppLogo from '@/components/ui/AppLogo';
 import Icon from '@/components/ui/AppIcon';
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslations } from '@/lib/i18n';
 
-const footerLinks = [
-  { label: 'Services', href: '#services' },
-  { label: 'Our Dentists', href: '#dentists' },
-  { label: 'About Us', href: '#about' },
-  { label: 'Contact', href: '#contact' },
-  { label: 'Privacy Policy', href: '#' },
-  { label: 'Terms', href: '#' },
-];
-
-const socialLinks = [
-  { icon: 'GlobeAltIcon', label: 'Facebook', href: '#' },
-  { icon: 'ChatBubbleLeftEllipsisIcon', label: 'Instagram', href: '#' },
-  { icon: 'EnvelopeIcon', label: 'Email', href: 'mailto:hello@smiledental.sg' },
-];
+function ToothSVG({ size, color }: { size: number; color: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path
+        d="M20 10 C10 10 5 20 5 32 C5 44 10 54 15 62 C18 70 20 80 22 90 C23 95 25 98 28 98 C31 98 33 94 34 88 C35 82 36 74 40 74 C44 74 45 82 46 88 C47 94 49 98 52 98 C55 98 57 95 58 90 C60 80 62 70 65 62 C70 54 75 44 75 32 C75 20 70 10 60 10 C54 10 50 14 40 14 C30 14 26 10 20 10Z"
+        fill={color}
+      />
+    </svg>
+  );
+}
 
 export default function Footer() {
+  const { language } = useLanguage();
+  const t = getTranslations(language);
+
+  const footerLinks = [
+    { label: t.footer.services, href: '#services' },
+    { label: t.footer.ourDentists, href: '#dentists' },
+    { label: t.footer.aboutUs, href: '#about' },
+    { label: t.footer.contact, href: '#contact' },
+    { label: t.footer.privacyPolicy, href: '#' },
+    { label: t.footer.terms, href: '#' },
+  ];
+
+  const socialLinks = [
+    { icon: 'GlobeAltIcon', label: 'Facebook', href: '#' },
+    { icon: 'ChatBubbleLeftEllipsisIcon', label: 'Instagram', href: '#' },
+    { icon: 'EnvelopeIcon', label: 'Email', href: 'mailto:hello@smiledental.sg' },
+  ];
+
   return (
     <footer className="relative overflow-hidden border-t border-border bg-primary text-primary-foreground">
       {/* Tooth decorations */}
@@ -38,11 +56,11 @@ export default function Footer() {
               <span className="font-bold text-xl tracking-tight text-white">SmileDental</span>
             </div>
             <p className="text-white/60 text-sm leading-relaxed font-medium">
-              Gentle, modern dental care for the whole family in Singapore.
+              {t.footer.tagline}
             </p>
             <div className="flex items-center gap-1 mt-1">
               <span className="w-1.5 h-1.5 rounded-full bg-accent pulse-dot"></span>
-              <span className="text-xs text-white/50 font-semibold uppercase tracking-wider">Open Today · Mon–Sat 9am–9pm</span>
+              <span className="text-xs text-white/50 font-semibold uppercase tracking-wider">{t.footer.openToday}</span>
             </div>
           </div>
 
@@ -63,7 +81,7 @@ export default function Footer() {
         {/* Bottom row */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/40 text-sm font-medium">
-            © 2026 SmileDental Pte. Ltd. · 12 Orchard Link, Singapore 238823
+            {t.footer.copyright}
           </p>
           <div className="flex items-center gap-3">
             {socialLinks.map((s) => (
@@ -80,16 +98,5 @@ export default function Footer() {
         </div>
       </div>
     </footer>
-  );
-}
-
-function ToothSVG({ size, color }: { size: number; color: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        d="M20 10 C10 10 5 20 5 32 C5 44 10 54 15 62 C18 70 20 80 22 90 C23 95 25 98 28 98 C31 98 33 94 34 88 C35 82 36 74 40 74 C44 74 45 82 46 88 C47 94 49 98 52 98 C55 98 57 95 58 90 C60 80 62 70 65 62 C70 54 75 44 75 32 C75 20 70 10 60 10 C54 10 50 14 40 14 C30 14 26 10 20 10Z"
-        fill={color}
-      />
-    </svg>
   );
 }

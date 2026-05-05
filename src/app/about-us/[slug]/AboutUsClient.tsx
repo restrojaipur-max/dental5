@@ -6,6 +6,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import Icon from '@/components/ui/AppIcon';
 import AppImage from '@/components/ui/AppImage';
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslations } from '@/lib/i18n';
 
 /* ─────────────────────────────────────────────
    SHARED HOOK: Scroll-triggered reveal
@@ -43,57 +45,57 @@ interface TimelineEvent {
 }
 
 const timelineEvents: TimelineEvent[] = [
-  { year: '2009', title: 'Founded in Orchard', desc: 'Dr. Mei Lin Tan opened SmileDental with a single chair, a vision for compassionate care, and a belief that every patient deserves to feel genuinely heard.', icon: 'HomeIcon', color: '#4ABFB5', detail: 'Starting with just 3 staff members and a modest clinic space, we saw 12 patients in our first week. Word spread quickly through the neighbourhood.' },
-  { year: '2012', title: 'First CEREC System', desc: 'We became one of the first clinics in Singapore to offer same-day ceramic restorations — eliminating the two-visit crown process that patients dreaded.', icon: 'CpuChipIcon', color: '#1A3C5E', detail: 'The CEREC investment was significant, but it transformed patient experience overnight. Same-day crowns became our most talked-about service.' },
-  { year: '2015', title: 'Team of Four', desc: 'Three new specialist dentists joined the practice, bringing expertise in implantology, orthodontics, and cosmetic dentistry under one roof.', icon: 'UserGroupIcon', color: '#7C3AED', detail: 'Growing from a solo practice to a specialist team required careful culture-building. We hired for values first, clinical skills second.' },
-  { year: '2018', title: '3D CBCT Imaging', desc: 'Installation of our cone beam CT scanner elevated our implant and surgical planning to a level previously only available in hospital settings.', icon: 'CameraIcon', color: '#059669', detail: 'CBCT imaging reduced our implant planning time by 60% and improved placement accuracy to within 0.3mm — a hospital-grade standard.' },
-  { year: '2021', title: 'Teledentistry Launch', desc: 'During the pandemic, we pioneered virtual consultations in Singapore — keeping patients connected to care when clinics were restricted.', icon: 'WifiIcon', color: '#DC2626', detail: 'We conducted over 400 virtual consultations during the pandemic period, ensuring continuity of care for patients with ongoing treatments.' },
-  { year: '2024', title: '12,000 Patients', desc: 'A milestone we are deeply proud of — 12,000 patients who trusted us with their smiles. Many have been with us since day one.', icon: 'HeartIcon', color: '#F59E0B', detail: 'Of our 12,000 patients, over 3,200 have been with us for more than 5 years. That loyalty is the metric we are most proud of.' },
-];
+{ year: '2009', title: 'Founded in Orchard', desc: 'Dr. Mei Lin Tan opened SmileDental with a single chair, a vision for compassionate care, and a belief that every patient deserves to feel genuinely heard.', icon: 'HomeIcon', color: '#4ABFB5', detail: 'Starting with just 3 staff members and a modest clinic space, we saw 12 patients in our first week. Word spread quickly through the neighbourhood.' },
+{ year: '2012', title: 'First CEREC System', desc: 'We became one of the first clinics in Singapore to offer same-day ceramic restorations — eliminating the two-visit crown process that patients dreaded.', icon: 'CpuChipIcon', color: '#1A3C5E', detail: 'The CEREC investment was significant, but it transformed patient experience overnight. Same-day crowns became our most talked-about service.' },
+{ year: '2015', title: 'Team of Four', desc: 'Three new specialist dentists joined the practice, bringing expertise in implantology, orthodontics, and cosmetic dentistry under one roof.', icon: 'UserGroupIcon', color: '#7C3AED', detail: 'Growing from a solo practice to a specialist team required careful culture-building. We hired for values first, clinical skills second.' },
+{ year: '2018', title: '3D CBCT Imaging', desc: 'Installation of our cone beam CT scanner elevated our implant and surgical planning to a level previously only available in hospital settings.', icon: 'CameraIcon', color: '#059669', detail: 'CBCT imaging reduced our implant planning time by 60% and improved placement accuracy to within 0.3mm — a hospital-grade standard.' },
+{ year: '2021', title: 'Teledentistry Launch', desc: 'During the pandemic, we pioneered virtual consultations in Singapore — keeping patients connected to care when clinics were restricted.', icon: 'WifiIcon', color: '#DC2626', detail: 'We conducted over 400 virtual consultations during the pandemic period, ensuring continuity of care for patients with ongoing treatments.' },
+{ year: '2024', title: '12,000 Patients', desc: 'A milestone we are deeply proud of — 12,000 patients who trusted us with their smiles. Many have been with us since day one.', icon: 'HeartIcon', color: '#F59E0B', detail: 'Of our 12,000 patients, over 3,200 have been with us for more than 5 years. That loyalty is the metric we are most proud of.' }];
+
 
 const values = [
-  { icon: 'HeartIcon', title: 'Genuine Care', desc: 'We treat every patient as an individual — not a case number. Your comfort, concerns, and goals drive every decision we make.', color: '#4ABFB5', stat: '12,000+', statLabel: 'Patients Served' },
-  { icon: 'ShieldCheckIcon', title: 'Clinical Integrity', desc: 'We recommend only what you need. No upselling, no unnecessary procedures. Honest advice, always.', color: '#1A3C5E', stat: '98%', statLabel: 'Patient Satisfaction' },
-  { icon: 'SparklesIcon', title: 'Continuous Excellence', desc: 'Our team pursues ongoing education and invests in the latest technology — because your care deserves the best available.', color: '#7C3AED', stat: '6', statLabel: 'Advanced Systems' },
-  { icon: 'UserGroupIcon', title: 'Community First', desc: 'SmileDental was built in Singapore, for Singapore. We are proud to serve families across generations in this community.', color: '#059669', stat: '15+', statLabel: 'Years in Community' },
-];
+{ icon: 'HeartIcon', title: 'Genuine Care', desc: 'We treat every patient as an individual — not a case number. Your comfort, concerns, and goals drive every decision we make.', color: '#4ABFB5', stat: '12,000+', statLabel: 'Patients Served' },
+{ icon: 'ShieldCheckIcon', title: 'Clinical Integrity', desc: 'We recommend only what you need. No upselling, no unnecessary procedures. Honest advice, always.', color: '#1A3C5E', stat: '98%', statLabel: 'Patient Satisfaction' },
+{ icon: 'SparklesIcon', title: 'Continuous Excellence', desc: 'Our team pursues ongoing education and invests in the latest technology — because your care deserves the best available.', color: '#7C3AED', stat: '6', statLabel: 'Advanced Systems' },
+{ icon: 'UserGroupIcon', title: 'Community First', desc: 'SmileDental was built in Singapore, for Singapore. We are proud to serve families across generations in this community.', color: '#059669', stat: '15+', statLabel: 'Years in Community' }];
+
 
 const team = [
-  { name: 'Dr. Mei Lin Tan', role: 'Founder & Principal Dentist', specialty: 'Restorative & Cosmetic Dentistry', years: '15 yrs', img: 'https://img.rocket.new/generatedImages/rocket_gen_img_1e0b1d733-1773751378555.png', alt: 'Dr. Mei Lin Tan, founder and principal dentist at SmileDental Singapore', bio: 'Top graduate from NUS Faculty of Dentistry, Dr. Tan founded SmileDental on the principle that exceptional care should feel personal.' },
-  { name: 'Dr. Rajesh Nair', role: 'Implant Specialist', specialty: 'Oral Surgery & Implantology', years: '12 yrs', img: 'https://img.rocket.new/generatedImages/rocket_gen_img_10d76b734-1772699828335.png', alt: 'Dr. Rajesh Nair, implant specialist at SmileDental Singapore', bio: 'With over 2,000 successful implant placements, Dr. Nair brings hospital-grade surgical precision to every procedure.' },
-  { name: 'Dr. Sarah Lim', role: 'Orthodontist', specialty: 'Invisalign & Clear Aligners', years: '9 yrs', img: 'https://img.rocket.new/generatedImages/rocket_gen_img_194c39e61-1766831321848.png', alt: 'Dr. Sarah Lim, orthodontist specialising in Invisalign at SmileDental Singapore', bio: 'An Invisalign Platinum Provider, Dr. Lim has transformed over 800 smiles with clear aligner therapy tailored to each patient.' },
-  { name: 'Dr. James Wong', role: 'Cosmetic Dentist', specialty: 'Whitening & Veneers', years: '8 yrs', img: 'https://img.rocket.new/generatedImages/rocket_gen_img_1eb497fb6-1772185178074.png', alt: 'Dr. James Wong, cosmetic dentist at SmileDental Singapore', bio: 'Trained at King\'s College London, Dr. Wong\'s artistic eye and digital smile design expertise create truly natural-looking results.' },
-];
+{ name: 'Dr. Mei Lin Tan', role: 'Founder & Principal Dentist', specialty: 'Restorative & Cosmetic Dentistry', years: '15 yrs', img: 'https://img.rocket.new/generatedImages/rocket_gen_img_1e0b1d733-1773751378555.png', alt: 'Dr. Mei Lin Tan, founder and principal dentist at SmileDental Singapore', bio: 'Top graduate from NUS Faculty of Dentistry, Dr. Tan founded SmileDental on the principle that exceptional care should feel personal.' },
+{ name: 'Dr. Rajesh Nair', role: 'Implant Specialist', specialty: 'Oral Surgery & Implantology', years: '12 yrs', img: "https://img.rocket.new/generatedImages/rocket_gen_img_17da88877-1763294146749.png", alt: 'Dr. Rajesh Nair, implant specialist at SmileDental Singapore', bio: 'With over 2,000 successful implant placements, Dr. Nair brings hospital-grade surgical precision to every procedure.' },
+{ name: 'Dr. Sarah Lim', role: 'Orthodontist', specialty: 'Invisalign & Clear Aligners', years: '9 yrs', img: 'https://img.rocket.new/generatedImages/rocket_gen_img_194c39e61-1766831321848.png', alt: 'Dr. Sarah Lim, orthodontist specialising in Invisalign at SmileDental Singapore', bio: 'An Invisalign Platinum Provider, Dr. Lim has transformed over 800 smiles with clear aligner therapy tailored to each patient.' },
+{ name: 'Dr. James Wong', role: 'Cosmetic Dentist', specialty: 'Whitening & Veneers', years: '8 yrs', img: 'https://img.rocket.new/generatedImages/rocket_gen_img_1eb497fb6-1772185178074.png', alt: 'Dr. James Wong, cosmetic dentist at SmileDental Singapore', bio: 'Trained at King\'s College London, Dr. Wong\'s artistic eye and digital smile design expertise create truly natural-looking results.' }];
+
 
 const awards = [
-  { year: '2021', title: 'SDC Outstanding Dentist Award', body: 'Singapore Dental Council', icon: 'StarIcon' },
-  { year: '2022', title: 'Asia Pacific Orthodontic Speaker', body: 'APOC Conference', icon: 'AcademicCapIcon' },
-  { year: '2023', title: 'Singapore Tatler Beauty Guide', body: 'Featured Practice', icon: 'SparklesIcon' },
-  { year: '2024', title: 'Most Trusted Dental Clinic', body: 'Singapore Health Awards', icon: 'ShieldCheckIcon' },
-];
+{ year: '2021', title: 'SDC Outstanding Dentist Award', body: 'Singapore Dental Council', icon: 'StarIcon' },
+{ year: '2022', title: 'Asia Pacific Orthodontic Speaker', body: 'APOC Conference', icon: 'AcademicCapIcon' },
+{ year: '2023', title: 'Singapore Tatler Beauty Guide', body: 'Featured Practice', icon: 'SparklesIcon' },
+{ year: '2024', title: 'Most Trusted Dental Clinic', body: 'Singapore Health Awards', icon: 'ShieldCheckIcon' }];
+
 
 /* Floating light particle field */
-function ParticleField({ count = 18, color = '#4ABFB5' }: { count?: number; color?: string }) {
+function ParticleField({ count = 18, color = '#4ABFB5' }: {count?: number;color?: string;}) {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {[...Array(count)].map((_, i) => (
-        <div
-          key={i}
-          className="absolute rounded-full"
-          style={{
-            width: `${3 + (i % 5) * 2}px`,
-            height: `${3 + (i % 5) * 2}px`,
-            left: `${((i * 17 + 5) % 95)}%`,
-            top: `${((i * 23 + 10) % 90)}%`,
-            backgroundColor: color,
-            opacity: 0.12,
-            animation: `tooth-float ${4 + (i % 4)}s ease-in-out infinite`,
-            animationDelay: `${i * 0.35}s`,
-          }}
-        />
-      ))}
-    </div>
-  );
+      {[...Array(count)].map((_, i) =>
+      <div
+        key={i}
+        className="absolute rounded-full"
+        style={{
+          width: `${3 + i % 5 * 2}px`,
+          height: `${3 + i % 5 * 2}px`,
+          left: `${(i * 17 + 5) % 95}%`,
+          top: `${(i * 23 + 10) % 90}%`,
+          backgroundColor: color,
+          opacity: 0.12,
+          animation: `tooth-float ${4 + i % 4}s ease-in-out infinite`,
+          animationDelay: `${i * 0.35}s`
+        }} />
+
+      )}
+    </div>);
+
 }
 
 /* Interactive timeline with expanded detail */
@@ -107,7 +109,7 @@ function StoryTimeline() {
     timerRef.current = setInterval(() => {
       setActive((a) => (a + 1) % timelineEvents.length);
     }, 3200);
-    return () => { if (timerRef.current) clearInterval(timerRef.current); };
+    return () => {if (timerRef.current) clearInterval(timerRef.current);};
   }, [autoPlay]);
 
   const handleSelect = (i: number) => {
@@ -122,39 +124,39 @@ function StoryTimeline() {
     <div className="relative">
       {/* Year selector */}
       <div className="flex gap-2 flex-wrap mb-8 justify-center">
-        {timelineEvents.map((e, i) => (
-          <button
-            key={e.year}
-            onClick={() => handleSelect(i)}
-            className={`px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 border ${
-              active === i
-                ? 'text-white border-transparent scale-110 shadow-lg'
-                : 'bg-white border-border text-primary/50 hover:text-primary hover:border-accent/40'
-            }`}
-            style={{ backgroundColor: active === i ? ev.color : undefined }}
-          >
+        {timelineEvents.map((e, i) =>
+        <button
+          key={e.year}
+          onClick={() => handleSelect(i)}
+          className={`px-4 py-2 rounded-full text-sm font-bold transition-all duration-300 border ${
+          active === i ?
+          'text-white border-transparent scale-110 shadow-lg' :
+          'bg-white border-border text-primary/50 hover:text-primary hover:border-accent/40'}`
+          }
+          style={{ backgroundColor: active === i ? ev.color : undefined }}>
+          
             {e.year}
           </button>
-        ))}
+        )}
       </div>
 
       {/* Active event card */}
       <div
         className="relative rounded-3xl p-8 border overflow-hidden transition-all duration-500 bg-white shadow-xl shadow-primary/5"
-        style={{ borderColor: `${ev.color}40` }}
-      >
+        style={{ borderColor: `${ev.color}40` }}>
+        
         <div
           className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl pointer-events-none transition-all duration-700"
-          style={{ backgroundColor: ev.color, opacity: 0.08 }}
-        />
+          style={{ backgroundColor: ev.color, opacity: 0.08 }} />
+        
         <div className="absolute bottom-0 left-0 w-32 h-32 rounded-full blur-2xl pointer-events-none"
-          style={{ backgroundColor: ev.color, opacity: 0.05 }} />
+        style={{ backgroundColor: ev.color, opacity: 0.05 }} />
 
         <div className="relative z-10 flex items-start gap-6">
           <div
             className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-500"
-            style={{ backgroundColor: `${ev.color}15`, border: `1.5px solid ${ev.color}40` }}
-          >
+            style={{ backgroundColor: `${ev.color}15`, border: `1.5px solid ${ev.color}40` }}>
+            
             <Icon name={ev.icon as Parameters<typeof Icon>[0]['name']} size={28} style={{ color: ev.color }} />
           </div>
           <div className="flex-1">
@@ -171,21 +173,21 @@ function StoryTimeline() {
         </div>
         {/* Progress dots */}
         <div className="flex gap-1.5 mt-6 justify-center">
-          {timelineEvents.map((_, i) => (
-            <div
-              key={i}
-              className="rounded-full transition-all duration-400"
-              style={{
-                width: active === i ? '24px' : '6px',
-                height: '6px',
-                backgroundColor: active === i ? ev.color : 'rgba(26,60,94,0.15)',
-              }}
-            />
-          ))}
+          {timelineEvents.map((_, i) =>
+          <div
+            key={i}
+            className="rounded-full transition-all duration-400"
+            style={{
+              width: active === i ? '24px' : '6px',
+              height: '6px',
+              backgroundColor: active === i ? ev.color : 'rgba(26,60,94,0.15)'
+            }} />
+
+          )}
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 }
 
 /* 3D hover values grid */
@@ -193,27 +195,27 @@ function ValuesOrbit() {
   const [hovered, setHovered] = useState<number | null>(null);
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-      {values.map((v, i) => (
-        <div
-          key={v.title}
-          className="group relative rounded-3xl p-7 border cursor-default overflow-hidden transition-all duration-500 bg-white"
-          style={{
-            borderColor: hovered === i ? `${v.color}50` : 'var(--border)',
-            boxShadow: hovered === i ? `0 20px 60px ${v.color}15, 0 4px 20px ${v.color}10` : '0 2px 12px rgba(26,60,94,0.04)',
-            transform: hovered === i ? 'translateY(-6px) scale(1.02)' : 'translateY(0) scale(1)',
-          }}
-          onMouseEnter={() => setHovered(i)}
-          onMouseLeave={() => setHovered(null)}
-        >
+      {values.map((v, i) =>
+      <div
+        key={v.title}
+        className="group relative rounded-3xl p-7 border cursor-default overflow-hidden transition-all duration-500 bg-white"
+        style={{
+          borderColor: hovered === i ? `${v.color}50` : 'var(--border)',
+          boxShadow: hovered === i ? `0 20px 60px ${v.color}15, 0 4px 20px ${v.color}10` : '0 2px 12px rgba(26,60,94,0.04)',
+          transform: hovered === i ? 'translateY(-6px) scale(1.02)' : 'translateY(0) scale(1)'
+        }}
+        onMouseEnter={() => setHovered(i)}
+        onMouseLeave={() => setHovered(null)}>
+        
           <div
-            className="absolute top-0 right-0 w-32 h-32 rounded-full blur-2xl pointer-events-none transition-all duration-500"
-            style={{ backgroundColor: v.color, opacity: hovered === i ? 0.1 : 0 }}
-          />
+          className="absolute top-0 right-0 w-32 h-32 rounded-full blur-2xl pointer-events-none transition-all duration-500"
+          style={{ backgroundColor: v.color, opacity: hovered === i ? 0.1 : 0 }} />
+        
           <div className="flex items-start gap-4 mb-4">
             <div
-              className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-300"
-              style={{ backgroundColor: `${v.color}15`, border: `1px solid ${v.color}25` }}
-            >
+            className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 transition-all duration-300"
+            style={{ backgroundColor: `${v.color}15`, border: `1px solid ${v.color}25` }}>
+            
               <Icon name={v.icon as Parameters<typeof Icon>[0]['name']} size={22} style={{ color: v.color }} />
             </div>
             <div className="flex-1">
@@ -226,13 +228,13 @@ function ValuesOrbit() {
             <span className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{v.statLabel}</span>
           </div>
         </div>
-      ))}
-    </div>
-  );
+      )}
+    </div>);
+
 }
 
 /* Animated counter */
-function AnimCounter({ target, suffix = '' }: { target: number; suffix?: string }) {
+function AnimCounter({ target, suffix = '' }: {target: number;suffix?: string;}) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
@@ -258,7 +260,7 @@ function AnimCounter({ target, suffix = '' }: { target: number; suffix?: string 
 }
 
 /* 3D Team card with flip effect */
-function TeamCard({ member, index }: { member: typeof team[0]; index: number }) {
+function TeamCard({ member, index }: {member: typeof team[0];index: number;}) {
   const [flipped, setFlipped] = useState(false);
   return (
     <div
@@ -268,32 +270,32 @@ function TeamCard({ member, index }: { member: typeof team[0]; index: number }) 
         transform: 'translateY(30px)',
         transition: `opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1)`,
         transitionDelay: `${index * 0.1}s`,
-        perspective: '1000px',
+        perspective: '1000px'
       }}
-      onClick={() => setFlipped((f) => !f)}
-    >
+      onClick={() => setFlipped((f) => !f)}>
+      
       <div
         style={{
           transformStyle: 'preserve-3d',
           transition: 'transform 0.6s cubic-bezier(0.22,1,0.36,1)',
           transform: flipped ? 'rotateY(180deg)' : 'rotateY(0deg)',
           position: 'relative',
-          height: '380px',
-        }}
-      >
+          height: '380px'
+        }}>
+        
         {/* Front */}
         <div
           className="absolute inset-0 rounded-3xl overflow-hidden border border-border bg-white shadow-lg shadow-primary/5"
-          style={{ backfaceVisibility: 'hidden' }}
-        >
+          style={{ backfaceVisibility: 'hidden' }}>
+          
           <div className="relative h-64 overflow-hidden">
             <AppImage
               src={member.img}
               alt={member.alt}
               fill
               className="object-cover"
-              sizes="(max-width: 640px) 100vw, 25vw"
-            />
+              sizes="(max-width: 640px) 100vw, 25vw" />
+            
             <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-primary/10 to-transparent" />
           </div>
           <div className="p-5">
@@ -313,8 +315,8 @@ function TeamCard({ member, index }: { member: typeof team[0]; index: number }) 
         {/* Back */}
         <div
           className="absolute inset-0 rounded-3xl overflow-hidden border border-accent/30 bg-gradient-to-br from-primary to-primary/90 shadow-xl shadow-primary/20 p-6 flex flex-col justify-between"
-          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-        >
+          style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}>
+          
           <div>
             <div className="w-12 h-12 rounded-2xl bg-accent/20 border border-accent/30 flex items-center justify-center mb-4">
               <Icon name="UserIcon" size={22} className="text-accent" />
@@ -326,19 +328,21 @@ function TeamCard({ member, index }: { member: typeof team[0]; index: number }) 
           <Link
             href={`/dentists/${member.name.toLowerCase().replace(/\s+/g, '-').replace(/\./g, '')}`}
             className="flex items-center gap-2 bg-accent text-white px-5 py-3 rounded-full font-bold text-xs hover:bg-accent/90 transition-all duration-200 w-fit"
-            onClick={(e) => e.stopPropagation()}
-          >
+            onClick={(e) => e.stopPropagation()}>
+            
             <Icon name="ArrowRightIcon" size={14} />
             View Full Profile
           </Link>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 }
 
 function OurStoryPage() {
   useScrollReveal();
+  const { language } = useLanguage();
+  const t = getTranslations(language);
 
   return (
     <>
@@ -355,7 +359,7 @@ function OurStoryPage() {
           <div className="flex items-center justify-center gap-2 mb-8 text-white/40 text-xs font-medium">
             <Link href="/" className="hover:text-white/70 transition-colors">Home</Link>
             <Icon name="ChevronRightIcon" size={12} />
-            <span className="text-accent">Our Story</span>
+            <span className="text-accent">{t.aboutPage.ourStory}</span>
           </div>
 
           <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-accent/30 bg-accent/10 backdrop-blur-sm mb-8">
@@ -364,32 +368,28 @@ function OurStoryPage() {
           </div>
 
           <h1 className="font-bold tracking-tighter text-white leading-[0.9] mb-6" style={{ fontSize: 'clamp(3.5rem, 9vw, 8rem)' }}>
-            Built on{' '}
-            <span className="font-serif italic" style={{ color: '#4ABFB5' }}>Trust.</span>
+            {language === 'it' ? 'Costruiti sulla' : 'Built on'}{' '}
+            <span className="font-serif italic" style={{ color: '#4ABFB5' }}>{language === 'it' ? 'Fiducia.' : 'Trust.'}</span>
             <br />
-            <span className="text-white/30">Driven by</span>{' '}
-            <span className="font-serif italic text-white">Care.</span>
+            <span className="text-white/30">{language === 'it' ? 'Guidati dalla' : 'Driven by'}</span>{' '}
+            <span className="font-serif italic text-white">{language === 'it' ? 'Cura.' : 'Care.'}</span>
           </h1>
 
           <p className="max-w-2xl mx-auto text-lg text-white/55 leading-relaxed mb-12 font-medium">
-            Fifteen years ago, a single dentist opened a small clinic in Orchard with one belief:
-            that exceptional dental care should feel personal, not clinical. That belief still drives
-            everything we do.
+            {language === 'it' ?'Quindici anni fa, un singolo dentista aprì una piccola clinica a Orchard con una convinzione: che le cure dentistiche eccezionali dovessero sembrare personali, non cliniche. Quella convinzione guida ancora tutto ciò che facciamo.' :'Fifteen years ago, a single dentist opened a small clinic in Orchard with one belief: that exceptional dental care should feel personal, not clinical. That belief still drives everything we do.'}
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/#contact"
-              className="flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-lg shadow-accent/30"
-            >
+              className="flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-lg shadow-accent/30">
               <Icon name="CalendarDaysIcon" size={18} />
-              Book Appointment
+              {t.nav.bookAppointment}
             </Link>
             <Link
               href="/about-us/our-technology"
-              className="flex items-center gap-2 border border-white/20 text-white/80 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all duration-200"
-            >
-              Our Technology
+              className="flex items-center gap-2 border border-white/20 text-white/80 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all duration-200">
+              {t.nav.ourTechnology}
               <Icon name="ArrowRightIcon" size={16} />
             </Link>
           </div>
@@ -403,18 +403,18 @@ function OurStoryPage() {
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { value: 12000, suffix: '+', label: 'Patients Treated' },
-              { value: 15, suffix: ' yrs', label: 'Clinical Experience' },
-              { value: 4, suffix: ' Dentists', label: 'Specialist Team' },
-              { value: 98, suffix: '%', label: 'Patient Satisfaction' },
-            ].map((s, i) => (
-              <div key={i} className="text-center group">
+            { value: 12000, suffix: '+', label: 'Patients Treated' },
+            { value: 15, suffix: ' yrs', label: 'Clinical Experience' },
+            { value: 4, suffix: ' Dentists', label: 'Specialist Team' },
+            { value: 98, suffix: '%', label: 'Patient Satisfaction' }].
+            map((s, i) =>
+            <div key={i} className="text-center group">
                 <div className="text-3xl md:text-4xl font-bold text-primary mb-1 group-hover:text-accent transition-colors duration-300">
                   <AnimCounter target={s.value} suffix={s.suffix} />
                 </div>
                 <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider">{s.label}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -447,12 +447,12 @@ function OurStoryPage() {
             <div className="au-reveal relative" style={{ opacity: 0, transform: 'translateY(30px) scale(0.97)', transition: 'all 0.9s cubic-bezier(0.22,1,0.36,1)' }}>
               <div className="relative rounded-[2.5rem] overflow-hidden aspect-[4/5] shadow-2xl shadow-primary/15">
                 <AppImage
-                  src="https://img.rocket.new/generatedImages/rocket_gen_img_192f25304-1767786255269.png"
+                  src="https://img.rocket.new/generatedImages/rocket_gen_img_1e0b1d733-1773751378555.png"
                   alt="Dr. Mei Lin Tan, founder of SmileDental Singapore, in the clinic"
                   fill
                   className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
+                  sizes="(max-width: 1024px) 100vw, 50vw" />
+                
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/40 via-transparent to-transparent" />
               </div>
               {/* Floating quote */}
@@ -484,11 +484,11 @@ function OurStoryPage() {
                 Fifteen years later, that philosophy has never changed — even as the clinic has grown to a team of four specialist dentists and over 12,000 patients. Dr. Tan still personally reviews every new patient's treatment plan and maintains an open-door policy for second opinions.
               </p>
               <div className="flex flex-wrap gap-3">
-                {['NUS Faculty of Dentistry', 'MOH Licensed', 'IDIA Member', '15+ Years Experience'].map((badge) => (
-                  <span key={badge} className="px-4 py-2 rounded-full border border-accent/25 text-primary/70 text-xs font-semibold bg-accent/5">
+                {['NUS Faculty of Dentistry', 'MOH Licensed', 'IDIA Member', '15+ Years Experience'].map((badge) =>
+                <span key={badge} className="px-4 py-2 rounded-full border border-accent/25 text-primary/70 text-xs font-semibold bg-accent/5">
                     {badge}
                   </span>
-                ))}
+                )}
               </div>
             </div>
           </div>
@@ -524,12 +524,12 @@ function OurStoryPage() {
             </h2>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {awards.map((award, i) => (
-              <div
-                key={i}
-                className="au-reveal group relative rounded-3xl p-6 border border-border bg-background hover:border-accent/30 hover:shadow-lg hover:shadow-accent/8 hover:-translate-y-1 transition-all duration-400"
-                style={{ opacity: 0, transform: 'translateY(30px)', transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s', transitionDelay: `${i * 0.1}s` }}
-              >
+            {awards.map((award, i) =>
+            <div
+              key={i}
+              className="au-reveal group relative rounded-3xl p-6 border border-border bg-background hover:border-accent/30 hover:shadow-lg hover:shadow-accent/8 hover:-translate-y-1 transition-all duration-400"
+              style={{ opacity: 0, transform: 'translateY(30px)', transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s', transitionDelay: `${i * 0.1}s` }}>
+              
                 <div className="w-10 h-10 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center mb-4 group-hover:bg-accent/20 transition-colors duration-300">
                   <Icon name={award.icon as Parameters<typeof Icon>[0]['name']} size={18} className="text-accent" />
                 </div>
@@ -537,7 +537,7 @@ function OurStoryPage() {
                 <h4 className="font-bold text-primary text-sm mb-1 leading-snug">{award.title}</h4>
                 <p className="text-muted-foreground text-xs">{award.body}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -554,9 +554,9 @@ function OurStoryPage() {
             <p className="text-muted-foreground max-w-lg mx-auto">Tap any card to learn more about each specialist.</p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {team.map((member, i) => (
-              <TeamCard key={member.name} member={member} index={i} />
-            ))}
+            {team.map((member, i) =>
+            <TeamCard key={member.name} member={member} index={i} />
+            )}
           </div>
         </div>
       </section>
@@ -567,32 +567,30 @@ function OurStoryPage() {
         <ParticleField count={10} color="#4ABFB5" />
         <div className="max-w-3xl mx-auto text-center relative z-10 au-reveal" style={{ opacity: 0, transform: 'translateY(30px)', transition: 'all 0.8s cubic-bezier(0.22,1,0.36,1)' }}>
           <h2 className="font-bold tracking-tighter text-white mb-4" style={{ fontSize: 'clamp(2rem, 5vw, 3.5rem)' }}>
-            Ready to become part of
-            <span className="block font-serif italic text-accent"> our story?</span>
+            {language === 'it' ? 'Pronto a far parte della' : 'Ready to become part of'}
+            <span className="block font-serif italic text-accent"> {language === 'it' ? 'nostra storia?' : 'our story?'}</span>
           </h2>
           <p className="text-white/55 mb-10 text-lg leading-relaxed">
-            Join 12,000+ patients who trust SmileDental with their smiles. Book your first appointment today.
+            {language === 'it' ? 'Unisciti a 12.000+ pazienti che si fidano di SmileDental per i loro sorrisi. Prenota il tuo primo appuntamento oggi.' : 'Join 12,000+ patients who trust SmileDental with their smiles. Book your first appointment today.'}
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/#contact"
-              className="flex items-center gap-2 bg-accent text-white px-9 py-4 rounded-full font-bold text-base hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-xl shadow-accent/30"
-            >
+              className="flex items-center gap-2 bg-accent text-white px-9 py-4 rounded-full font-bold text-base hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-xl shadow-accent/30">
               <Icon name="CalendarDaysIcon" size={18} />
-              Book Appointment
+              {t.nav.bookAppointment}
             </Link>
             <Link
               href="/about-us/our-technology"
-              className="flex items-center gap-2 border border-white/20 text-white/80 px-9 py-4 rounded-full font-bold text-base hover:bg-white/10 transition-all duration-200"
-            >
-              Explore Our Technology
+              className="flex items-center gap-2 border border-white/20 text-white/80 px-9 py-4 rounded-full font-bold text-base hover:bg-white/10 transition-all duration-200">
+              {language === 'it' ? 'Esplora la Nostra Tecnologia' : 'Explore Our Technology'}
               <Icon name="ArrowRightIcon" size={16} />
             </Link>
           </div>
         </div>
       </section>
-    </>
-  );
+    </>);
+
 }
 
 /* ─────────────────────────────────────────────
@@ -608,84 +606,84 @@ interface TechItem {
   detail: string;
   icon: string;
   color: string;
-  stats: { label: string; value: string }[];
+  stats: {label: string;value: string;}[];
   benefit: string;
 }
 
 const technologies: TechItem[] = [
-  {
-    id: 0,
-    name: 'CEREC CAD/CAM System',
-    category: 'Restorative',
-    tagline: 'Same-day ceramic restorations, milled in-clinic.',
-    desc: 'Our CEREC system designs and mills permanent ceramic crowns, inlays, and veneers in a single appointment — eliminating temporary restorations and second visits entirely.',
-    detail: 'Using CAD/CAM technology, CEREC creates restorations from solid lithium disilicate ceramic blocks with micron-level precision. The entire process — scan, design, mill, bond — happens in under 90 minutes.',
-    icon: 'CpuChipIcon',
-    color: '#4ABFB5',
-    benefit: 'No temporary crowns. No second visit. Your permanent restoration is ready the same day.',
-    stats: [{ label: 'Milling Time', value: '15 min' }, { label: 'Accuracy', value: '±20μm' }, { label: 'Lifespan', value: '15+ yrs' }],
-  },
-  {
-    id: 1,
-    name: '3D CBCT Scanner',
-    category: 'Imaging',
-    tagline: 'Full-mouth 3D imaging with 80% less radiation.',
-    desc: 'Our Cone Beam CT scanner produces detailed 3D images of teeth, bone, nerves, and sinuses — enabling surgical planning at a level previously only available in hospital settings.',
-    detail: 'CBCT imaging is essential for implant placement, root canal assessment, and orthodontic planning. Our system delivers sub-millimetre resolution with a radiation dose 80% lower than conventional CT scanners.',
-    icon: 'CameraIcon',
-    color: '#1A3C5E',
-    benefit: 'See what X-rays miss. 3D imaging means safer, more precise treatment planning every time.',
-    stats: [{ label: 'Resolution', value: '0.1mm' }, { label: 'Scan Time', value: '14 sec' }, { label: 'Less Radiation', value: '80%' }],
-  },
-  {
-    id: 2,
-    name: 'iTero Digital Scanner',
-    category: 'Impressions',
-    tagline: 'No more putty. Digital impressions in seconds.',
-    desc: 'The iTero intraoral scanner captures a precise 3D model of your teeth in under 2 minutes — replacing messy putty impressions with a comfortable, accurate digital scan.',
-    detail: 'iTero scans are used for Invisalign treatment planning, crown and bridge work, and orthodontic monitoring. The digital model is immediately available for treatment planning and can be shared with labs instantly.',
-    icon: 'WifiIcon',
-    color: '#7C3AED',
-    benefit: 'Comfortable, fast, and accurate. Say goodbye to gagging on impression material forever.',
-    stats: [{ label: 'Scan Time', value: '< 2 min' }, { label: 'Accuracy', value: '±50μm' }, { label: 'Comfort', value: '100%' }],
-  },
-  {
-    id: 3,
-    name: 'Computer-Guided Surgery',
-    category: 'Implants',
-    tagline: 'Implants placed with surgical-grade precision.',
-    desc: 'Our computer-guided implant system uses CBCT data to plan and execute implant placement with a custom surgical guide — ensuring the implant is positioned at the exact angle, depth, and location planned digitally.',
-    detail: 'Guided surgery reduces procedure time, minimises post-operative discomfort, and dramatically improves accuracy compared to freehand techniques. The surgical guide is 3D-printed from your CBCT scan data.',
-    icon: 'ComputerDesktopIcon',
-    color: '#059669',
-    benefit: 'Faster recovery, less discomfort, and 98% success rates backed by digital precision.',
-    stats: [{ label: 'Accuracy', value: '±0.3mm' }, { label: 'Success Rate', value: '98%' }, { label: 'Recovery', value: 'Faster' }],
-  },
-  {
-    id: 4,
-    name: 'Class B Autoclave',
-    category: 'Sterilisation',
-    tagline: 'Hospital-grade sterilisation. Documented. Traceable.',
-    desc: 'Every instrument used in our clinic is sterilised in our Class B autoclave — the highest sterilisation standard available, with full documentation and traceability for every cycle.',
-    detail: 'Class B autoclaves achieve sterilisation of all instrument types including hollow and porous loads — exceeding the requirements of standard dental sterilisation. Every cycle is logged with time, temperature, and pressure data.',
-    icon: 'ShieldCheckIcon',
-    color: '#DC2626',
-    benefit: 'Your safety is non-negotiable. Every instrument is sterilised to hospital operating theatre standards.',
-    stats: [{ label: 'Standard', value: 'Class B' }, { label: 'Temp', value: '134°C' }, { label: 'Cycle Log', value: '100%' }],
-  },
-  {
-    id: 5,
-    name: 'LED Whitening System',
-    category: 'Cosmetic',
-    tagline: 'Up to 8 shades brighter in a single session.',
-    desc: 'Our precision LED whitening system activates clinical-grade hydrogen peroxide gel to deliver even, deep whitening across all visible teeth simultaneously — safely and comfortably.',
-    detail: 'The LED light accelerates the oxidation reaction in the whitening gel, achieving results in 60–90 minutes that would take weeks with at-home products. Gum protection is applied before every treatment cycle.',
-    icon: 'SunIcon',
-    color: '#F59E0B',
-    benefit: 'Up to 8 shades brighter in one appointment. Safe, even, and long-lasting results.',
-    stats: [{ label: 'Shades Brighter', value: 'Up to 8' }, { label: 'Session Time', value: '90 min' }, { label: 'Enamel Safe', value: 'Yes' }],
-  },
-];
+{
+  id: 0,
+  name: 'CEREC CAD/CAM System',
+  category: 'Restorative',
+  tagline: 'Same-day ceramic restorations, milled in-clinic.',
+  desc: 'Our CEREC system designs and mills permanent ceramic crowns, inlays, and veneers in a single appointment — eliminating temporary restorations and second visits entirely.',
+  detail: 'Using CAD/CAM technology, CEREC creates restorations from solid lithium disilicate ceramic blocks with micron-level precision. The entire process — scan, design, mill, bond — happens in under 90 minutes.',
+  icon: 'CpuChipIcon',
+  color: '#4ABFB5',
+  benefit: 'No temporary crowns. No second visit. Your permanent restoration is ready the same day.',
+  stats: [{ label: 'Milling Time', value: '15 min' }, { label: 'Accuracy', value: '±20μm' }, { label: 'Lifespan', value: '15+ yrs' }]
+},
+{
+  id: 1,
+  name: '3D CBCT Scanner',
+  category: 'Imaging',
+  tagline: 'Full-mouth 3D imaging with 80% less radiation.',
+  desc: 'Our Cone Beam CT scanner produces detailed 3D images of teeth, bone, nerves, and sinuses — enabling surgical planning at a level previously only available in hospital settings.',
+  detail: 'CBCT imaging is essential for implant placement, root canal assessment, and orthodontic planning. Our system delivers sub-millimetre resolution with a radiation dose 80% lower than conventional CT scanners.',
+  icon: 'CameraIcon',
+  color: '#1A3C5E',
+  benefit: 'See what X-rays miss. 3D imaging means safer, more precise treatment planning every time.',
+  stats: [{ label: 'Resolution', value: '0.1mm' }, { label: 'Scan Time', value: '14 sec' }, { label: 'Less Radiation', value: '80%' }]
+},
+{
+  id: 2,
+  name: 'iTero Digital Scanner',
+  category: 'Impressions',
+  tagline: 'No more putty. Digital impressions in seconds.',
+  desc: 'The iTero intraoral scanner captures a precise 3D model of your teeth in under 2 minutes — replacing messy putty impressions with a comfortable, accurate digital scan.',
+  detail: 'iTero scans are used for Invisalign treatment planning, crown and bridge work, and orthodontic monitoring. The digital model is immediately available for treatment planning and can be shared with labs instantly.',
+  icon: 'WifiIcon',
+  color: '#7C3AED',
+  benefit: 'Comfortable, fast, and accurate. Say goodbye to gagging on impression material forever.',
+  stats: [{ label: 'Scan Time', value: '< 2 min' }, { label: 'Accuracy', value: '±50μm' }, { label: 'Comfort', value: '100%' }]
+},
+{
+  id: 3,
+  name: 'Computer-Guided Surgery',
+  category: 'Implants',
+  tagline: 'Implants placed with surgical-grade precision.',
+  desc: 'Our computer-guided implant system uses CBCT data to plan and execute implant placement with a custom surgical guide — ensuring the implant is positioned at the exact angle, depth, and location planned digitally.',
+  detail: 'Guided surgery reduces procedure time, minimises post-operative discomfort, and dramatically improves accuracy compared to freehand techniques. The surgical guide is 3D-printed from your CBCT scan data.',
+  icon: 'ComputerDesktopIcon',
+  color: '#059669',
+  benefit: 'Faster recovery, less discomfort, and 98% success rates backed by digital precision.',
+  stats: [{ label: 'Accuracy', value: '±0.3mm' }, { label: 'Success Rate', value: '98%' }, { label: 'Recovery', value: 'Faster' }]
+},
+{
+  id: 4,
+  name: 'Class B Autoclave',
+  category: 'Sterilisation',
+  tagline: 'Hospital-grade sterilisation. Documented. Traceable.',
+  desc: 'Every instrument used in our clinic is sterilised in our Class B autoclave — the highest sterilisation standard available, with full documentation and traceability for every cycle.',
+  detail: 'Class B autoclaves achieve sterilisation of all instrument types including hollow and porous loads — exceeding the requirements of standard dental sterilisation. Every cycle is logged with time, temperature, and pressure data.',
+  icon: 'ShieldCheckIcon',
+  color: '#DC2626',
+  benefit: 'Your safety is non-negotiable. Every instrument is sterilised to hospital operating theatre standards.',
+  stats: [{ label: 'Standard', value: 'Class B' }, { label: 'Temp', value: '134°C' }, { label: 'Cycle Log', value: '100%' }]
+},
+{
+  id: 5,
+  name: 'LED Whitening System',
+  category: 'Cosmetic',
+  tagline: 'Up to 8 shades brighter in a single session.',
+  desc: 'Our precision LED whitening system activates clinical-grade hydrogen peroxide gel to deliver even, deep whitening across all visible teeth simultaneously — safely and comfortably.',
+  detail: 'The LED light accelerates the oxidation reaction in the whitening gel, achieving results in 60–90 minutes that would take weeks with at-home products. Gum protection is applied before every treatment cycle.',
+  icon: 'SunIcon',
+  color: '#F59E0B',
+  benefit: 'Up to 8 shades brighter in one appointment. Safe, even, and long-lasting results.',
+  stats: [{ label: 'Shades Brighter', value: 'Up to 8' }, { label: 'Session Time', value: '90 min' }, { label: 'Enamel Safe', value: 'Yes' }]
+}];
+
 
 /* Interactive 3D tech explorer — light theme */
 function TechExplorer() {
@@ -707,29 +705,29 @@ function TechExplorer() {
     <div className="grid lg:grid-cols-[280px_1fr] gap-6">
       {/* Sidebar selector */}
       <div className="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible pb-2 lg:pb-0">
-        {technologies.map((t) => (
-          <button
-            key={t.id}
-            onClick={() => handleSelect(t.id)}
-            className={`flex-shrink-0 lg:flex-shrink text-left rounded-2xl px-4 py-3 border transition-all duration-300 ${
-              active === t.id
-                ? 'border-transparent text-white shadow-lg'
-                : 'border-border bg-white text-primary/50 hover:text-primary hover:border-accent/30 hover:bg-secondary'
-            }`}
-            style={{
-              backgroundColor: active === t.id ? `${t.color}` : undefined,
-            }}
-          >
+        {technologies.map((t) =>
+        <button
+          key={t.id}
+          onClick={() => handleSelect(t.id)}
+          className={`flex-shrink-0 lg:flex-shrink text-left rounded-2xl px-4 py-3 border transition-all duration-300 ${
+          active === t.id ?
+          'border-transparent text-white shadow-lg' :
+          'border-border bg-white text-primary/50 hover:text-primary hover:border-accent/30 hover:bg-secondary'}`
+          }
+          style={{
+            backgroundColor: active === t.id ? `${t.color}` : undefined
+          }}>
+          
             <div className="flex items-center gap-3">
               <div
-                className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
-                style={{ backgroundColor: active === t.id ? 'rgba(255,255,255,0.2)' : 'rgba(26,60,94,0.06)' }}
-              >
+              className="w-8 h-8 rounded-xl flex items-center justify-center flex-shrink-0"
+              style={{ backgroundColor: active === t.id ? 'rgba(255,255,255,0.2)' : 'rgba(26,60,94,0.06)' }}>
+              
                 <Icon
-                  name={t.icon as Parameters<typeof Icon>[0]['name']}
-                  size={16}
-                  style={{ color: active === t.id ? '#fff' : 'rgba(26,60,94,0.4)' }}
-                />
+                name={t.icon as Parameters<typeof Icon>[0]['name']}
+                size={16}
+                style={{ color: active === t.id ? '#fff' : 'rgba(26,60,94,0.4)' }} />
+              
               </div>
               <div className="min-w-0">
                 <p className="font-bold text-xs truncate">{t.name}</p>
@@ -737,7 +735,7 @@ function TechExplorer() {
               </div>
             </div>
           </button>
-        ))}
+        )}
       </div>
 
       {/* Main detail panel */}
@@ -746,29 +744,29 @@ function TechExplorer() {
         style={{
           borderColor: `${tech.color}30`,
           opacity: animating ? 0 : 1,
-          transform: animating ? 'translateY(8px)' : 'translateY(0)',
-        }}
-      >
+          transform: animating ? 'translateY(8px)' : 'translateY(0)'
+        }}>
+        
         {/* Glow */}
         <div
           className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl pointer-events-none"
-          style={{ backgroundColor: tech.color, opacity: 0.07 }}
-        />
+          style={{ backgroundColor: tech.color, opacity: 0.07 }} />
+        
 
         <div className="relative z-10">
           {/* Header */}
           <div className="flex items-start gap-5 mb-6">
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center flex-shrink-0"
-              style={{ backgroundColor: `${tech.color}15`, border: `1.5px solid ${tech.color}30` }}
-            >
+              style={{ backgroundColor: `${tech.color}15`, border: `1.5px solid ${tech.color}30` }}>
+              
               <Icon name={tech.icon as Parameters<typeof Icon>[0]['name']} size={28} style={{ color: tech.color }} />
             </div>
             <div>
               <div
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full mb-2"
-                style={{ backgroundColor: `${tech.color}10`, border: `1px solid ${tech.color}25` }}
-              >
+                style={{ backgroundColor: `${tech.color}10`, border: `1px solid ${tech.color}25` }}>
+                
                 <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: tech.color }}>{tech.category}</span>
               </div>
               <h3 className="text-2xl font-bold text-primary">{tech.name}</h3>
@@ -795,21 +793,21 @@ function TechExplorer() {
 
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4">
-            {tech.stats.map((s) => (
-              <div
-                key={s.label}
-                className="rounded-2xl p-4 text-center border"
-                style={{ backgroundColor: `${tech.color}08`, borderColor: `${tech.color}20` }}
-              >
+            {tech.stats.map((s) =>
+            <div
+              key={s.label}
+              className="rounded-2xl p-4 text-center border"
+              style={{ backgroundColor: `${tech.color}08`, borderColor: `${tech.color}20` }}>
+              
                 <p className="text-xl font-bold text-primary mb-1">{s.value}</p>
                 <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wider">{s.label}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>);
+
 }
 
 /* 3D rotating tech orbit visual — light theme */
@@ -833,7 +831,7 @@ function TechOrbit() {
 
   useEffect(() => {
     rafRef.current = requestAnimationFrame(animate);
-    return () => { if (rafRef.current) cancelAnimationFrame(rafRef.current); };
+    return () => {if (rafRef.current) cancelAnimationFrame(rafRef.current);};
   }, [animate]);
 
   const orbitItems = technologies.slice(0, 6);
@@ -848,9 +846,9 @@ function TechOrbit() {
           style={{
             background: 'radial-gradient(circle, rgba(74,191,181,0.2) 0%, rgba(26,60,94,0.1) 100%)',
             border: '1.5px solid rgba(74,191,181,0.4)',
-            boxShadow: '0 0 40px rgba(74,191,181,0.15)',
-          }}
-        >
+            boxShadow: '0 0 40px rgba(74,191,181,0.15)'
+          }}>
+          
           <Icon name="SparklesIcon" size={32} className="text-accent" />
         </div>
         <div className="absolute w-[280px] h-[280px] rounded-full border border-accent/15" />
@@ -859,7 +857,7 @@ function TechOrbit() {
 
       {/* Orbiting items */}
       {orbitItems.map((item, i) => {
-        const itemAngle = (angle + (i * 360) / orbitItems.length) * (Math.PI / 180);
+        const itemAngle = (angle + i * 360 / orbitItems.length) * (Math.PI / 180);
         const x = Math.cos(itemAngle) * radius;
         const y = Math.sin(itemAngle) * radius;
         const isCBCT = item.id === 1;
@@ -873,51 +871,53 @@ function TechOrbit() {
               backgroundColor: isCBCT ? `${item.color}90` : `${item.color}30`,
               border: `1.5px solid ${isCBCT ? item.color : `${item.color}80`}`,
               transform: hovered === item.id ? 'scale(1.35)' : 'scale(1)',
-              boxShadow: hovered === item.id ? `0 0 20px ${item.color}40` : 'none',
+              boxShadow: hovered === item.id ? `0 0 20px ${item.color}40` : 'none'
             }}
-            onMouseEnter={() => { setHovered(item.id); setTooltip(item.name); }}
-            onMouseLeave={() => { setHovered(null); setTooltip(null); }}
-            title={item.name}
-          >
+            onMouseEnter={() => {setHovered(item.id);setTooltip(item.name);}}
+            onMouseLeave={() => {setHovered(null);setTooltip(null);}}
+            title={item.name}>
+            
             <Icon
               name={item.icon as Parameters<typeof Icon>[0]['name']}
               size={20}
-              style={{ color: isCBCT ? '#fff' : item.color }}
-            />
-          </div>
-        );
+              style={{ color: isCBCT ? '#fff' : item.color }} />
+            
+          </div>);
+
       })}
 
       {/* Tooltip */}
-      {tooltip && (
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap">
+      {tooltip &&
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap">
           {tooltip}
         </div>
-      )}
-    </div>
-  );
+      }
+    </div>);
+
 }
 
 /* Comparison: old vs new */
 const comparisons = [
-  { old: 'Messy putty impressions', new: 'Digital 3D scan in 2 minutes', icon: 'CameraIcon' },
-  { old: 'Two visits for a crown', new: 'Same-day ceramic restoration', icon: 'CpuChipIcon' },
-  { old: 'Freehand implant placement', new: 'Computer-guided surgery', icon: 'ComputerDesktopIcon' },
-  { old: 'Standard X-rays only', new: 'Full 3D CBCT imaging', icon: 'PhotoIcon' },
-  { old: 'Manual sterilisation logs', new: 'Automated Class B documentation', icon: 'ShieldCheckIcon' },
-  { old: 'In-clinic only consultations', new: 'Teledentistry from anywhere', icon: 'WifiIcon' },
-];
+{ old: 'Messy putty impressions', new: 'Digital 3D scan in 2 minutes', icon: 'CameraIcon' },
+{ old: 'Two visits for a crown', new: 'Same-day ceramic restoration', icon: 'CpuChipIcon' },
+{ old: 'Freehand implant placement', new: 'Computer-guided surgery', icon: 'ComputerDesktopIcon' },
+{ old: 'Standard X-rays only', new: 'Full 3D CBCT imaging', icon: 'PhotoIcon' },
+{ old: 'Manual sterilisation logs', new: 'Automated Class B documentation', icon: 'ShieldCheckIcon' },
+{ old: 'In-clinic only consultations', new: 'Teledentistry from anywhere', icon: 'WifiIcon' }];
+
 
 /* 3D process steps */
 const processSteps = [
-  { step: '01', title: 'Digital Consultation', desc: 'We begin with a full digital scan and CBCT imaging to understand your oral health in 3D — no guesswork, no assumptions.', icon: 'ComputerDesktopIcon', color: '#4ABFB5' },
-  { step: '02', title: 'Precision Planning', desc: 'Your treatment is planned digitally using CAD/CAM software. You see the outcome before we begin — complete transparency.', icon: 'CpuChipIcon', color: '#1A3C5E' },
-  { step: '03', title: 'Expert Execution', desc: 'Our specialists execute your plan using guided technology — whether it\'s a crown milled in 15 minutes or an implant placed to 0.3mm accuracy.', icon: 'SparklesIcon', color: '#7C3AED' },
-  { step: '04', title: 'Lasting Results', desc: 'We use only premium materials with proven longevity. Your restoration or treatment is built to last 15+ years with proper care.', icon: 'ShieldCheckIcon', color: '#059669' },
-];
+{ step: '01', title: 'Digital Consultation', desc: 'We begin with a full digital scan and CBCT imaging to understand your oral health in 3D — no guesswork, no assumptions.', icon: 'ComputerDesktopIcon', color: '#4ABFB5' },
+{ step: '02', title: 'Precision Planning', desc: 'Your treatment is planned digitally using CAD/CAM software. You see the outcome before we begin — complete transparency.', icon: 'CpuChipIcon', color: '#1A3C5E' },
+{ step: '03', title: 'Expert Execution', desc: 'Our specialists execute your plan using guided technology — whether it\'s a crown milled in 15 minutes or an implant placed to 0.3mm accuracy.', icon: 'SparklesIcon', color: '#7C3AED' },
+{ step: '04', title: 'Lasting Results', desc: 'We use only premium materials with proven longevity. Your restoration or treatment is built to last 15+ years with proper care.', icon: 'ShieldCheckIcon', color: '#059669' }];
+
 
 function OurTechnologyPage() {
   useScrollReveal();
+  const { language } = useLanguage();
+  const t = getTranslations(language);
 
   return (
     <>
@@ -942,34 +942,34 @@ function OurTechnologyPage() {
 
               <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-accent/30 bg-accent/10 backdrop-blur-sm mb-8">
                 <span className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-                <span className="text-xs font-bold tracking-[0.25em] uppercase text-accent">Clinical Technology</span>
+                <span className="text-xs font-bold tracking-[0.25em] uppercase text-accent">Precision Technology</span>
               </div>
 
               <h1 className="font-bold tracking-tighter text-white leading-[0.9] mb-6" style={{ fontSize: 'clamp(3rem, 8vw, 7rem)' }}>
-                Technology
+                {language === 'it' ? 'Tecnologia' : 'Technology'}{' '}
+                <span className="font-serif italic" style={{ color: '#4ABFB5' }}>{language === 'it' ? 'Avanzata.' : 'Advanced.'}</span>
                 <br />
-                <span className="font-serif italic text-accent">that puts</span>
-                <br />
-                <span className="text-white/30">you first.</span>
+                <span className="text-white/30">{language === 'it' ? 'Cura' : 'Care'}</span>{' '}
+                <span className="font-serif italic text-white">{language === 'it' ? 'Superiore.' : 'Superior.'}</span>
               </h1>
 
-              <p className="text-lg text-white/55 leading-relaxed mb-10 max-w-lg">
-                We invest in clinical technology so your visits are shorter, more comfortable, and more precise. Our clinic is equipped with tools typically found only in specialist centres.
+              <p className="max-w-xl text-lg text-white/55 leading-relaxed mb-12 font-medium">
+                {language === 'it'
+                  ? 'Sei sistemi avanzati. Una clinica. Ogni tecnologia scelta per migliorare la tua esperienza e i tuoi risultati.'
+                  : 'Six advanced systems. One clinic. Every technology chosen to improve your experience and your outcomes.'}
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4">
+              <div className="flex flex-col sm:flex-row items-center gap-4">
                 <Link
                   href="/#contact"
-                  className="flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-lg shadow-accent/30"
-                >
+                  className="flex items-center gap-2 bg-accent text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-lg shadow-accent/30">
                   <Icon name="CalendarDaysIcon" size={18} />
-                  Book Appointment
+                  {t.nav.bookAppointment}
                 </Link>
                 <Link
                   href="/about-us/our-story"
-                  className="flex items-center gap-2 border border-white/20 text-white/80 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all duration-200"
-                >
-                  Our Story
+                  className="flex items-center gap-2 border border-white/20 text-white/80 px-8 py-4 rounded-full font-bold text-sm hover:bg-white/10 transition-all duration-200">
+                  {t.nav.ourStory ?? 'Our Story'}
                   <Icon name="ArrowRightIcon" size={16} />
                 </Link>
               </div>
@@ -989,18 +989,18 @@ function OurTechnologyPage() {
         <div className="max-w-5xl mx-auto relative z-10">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {[
-              { value: 6, suffix: '', label: 'Advanced Systems' },
-              { value: 15, suffix: ' min', label: 'Crown Milling Time' },
-              { value: 80, suffix: '%', label: 'Less Radiation (CBCT)' },
-              { value: 98, suffix: '%', label: 'Implant Success Rate' },
-            ].map((s, i) => (
-              <div key={i} className="text-center group">
+            { value: 6, suffix: '', label: 'Advanced Systems' },
+            { value: 15, suffix: ' min', label: 'Crown Milling Time' },
+            { value: 80, suffix: '%', label: 'Less Radiation (CBCT)' },
+            { value: 98, suffix: '%', label: 'Implant Success Rate' }].
+            map((s, i) =>
+            <div key={i} className="text-center group">
                 <div className="text-3xl md:text-4xl font-bold text-primary mb-1 group-hover:text-accent transition-colors duration-300">
                   <AnimCounter target={s.value} suffix={s.suffix} />
                 </div>
                 <p className="text-muted-foreground text-xs font-semibold uppercase tracking-wider">{s.label}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -1040,12 +1040,12 @@ function OurTechnologyPage() {
             </p>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {processSteps.map((step, i) => (
-              <div
-                key={i}
-                className="au-reveal group relative rounded-3xl p-7 border border-border bg-background hover:border-accent/30 hover:shadow-xl hover:shadow-accent/8 hover:-translate-y-2 transition-all duration-500 overflow-hidden"
-                style={{ opacity: 0, transform: 'translateY(30px)', transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s', transitionDelay: `${i * 0.1}s` }}
-              >
+            {processSteps.map((step, i) =>
+            <div
+              key={i}
+              className="au-reveal group relative rounded-3xl p-7 border border-border bg-background hover:border-accent/30 hover:shadow-xl hover:shadow-accent/8 hover:-translate-y-2 transition-all duration-500 overflow-hidden"
+              style={{ opacity: 0, transform: 'translateY(30px)', transition: 'opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1), box-shadow 0.3s, border-color 0.3s', transitionDelay: `${i * 0.1}s` }}>
+              
                 <div className="absolute top-0 right-0 w-24 h-24 rounded-full blur-2xl pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500" style={{ backgroundColor: step.color }} />
                 <div className="text-5xl font-bold mb-4 leading-none" style={{ color: `${step.color}20` }}>{step.step}</div>
                 <div className="w-11 h-11 rounded-2xl flex items-center justify-center mb-4 transition-all duration-300 group-hover:scale-110" style={{ backgroundColor: `${step.color}15`, border: `1px solid ${step.color}25` }}>
@@ -1054,7 +1054,7 @@ function OurTechnologyPage() {
                 <h4 className="font-bold text-primary mb-2 text-base">{step.title}</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">{step.desc}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -1078,28 +1078,28 @@ function OurTechnologyPage() {
             <div className="au-reveal rounded-2xl p-4 bg-accent/10 border border-accent/25 text-center" style={{ opacity: 0, transform: 'translateY(20px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1)', transitionDelay: '0.05s' }}>
               <span className="text-accent text-xs font-bold uppercase tracking-widest">SmileDental</span>
             </div>
-            {comparisons.map((c, i) => (
-              <React.Fragment key={i}>
+            {comparisons.map((c, i) =>
+            <React.Fragment key={i}>
                 <div
-                  className="au-reveal flex items-center gap-3 rounded-2xl p-5 bg-white border border-border shadow-sm"
-                  style={{ opacity: 0, transform: 'translateY(20px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1)', transitionDelay: `${0.1 + i * 0.05}s` }}
-                >
+                className="au-reveal flex items-center gap-3 rounded-2xl p-5 bg-white border border-border shadow-sm"
+                style={{ opacity: 0, transform: 'translateY(20px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1)', transitionDelay: `${0.1 + i * 0.05}s` }}>
+                
                   <div className="w-8 h-8 rounded-xl bg-muted flex items-center justify-center flex-shrink-0">
                     <Icon name={c.icon as Parameters<typeof Icon>[0]['name']} size={16} className="text-muted-foreground" />
                   </div>
                   <p className="text-muted-foreground text-sm line-through">{c.old}</p>
                 </div>
                 <div
-                  className="au-reveal flex items-center gap-3 rounded-2xl p-5 bg-accent/8 border border-accent/20"
-                  style={{ opacity: 0, transform: 'translateY(20px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1)', transitionDelay: `${0.15 + i * 0.05}s` }}
-                >
+                className="au-reveal flex items-center gap-3 rounded-2xl p-5 bg-accent/8 border border-accent/20"
+                style={{ opacity: 0, transform: 'translateY(20px)', transition: 'all 0.7s cubic-bezier(0.22,1,0.36,1)', transitionDelay: `${0.15 + i * 0.05}s` }}>
+                
                   <div className="w-8 h-8 rounded-xl bg-accent/20 flex items-center justify-center flex-shrink-0">
                     <Icon name={c.icon as Parameters<typeof Icon>[0]['name']} size={16} className="text-accent" />
                   </div>
                   <p className="text-primary text-sm font-semibold">{c.new}</p>
                 </div>
               </React.Fragment>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -1116,23 +1116,23 @@ function OurTechnologyPage() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {[
-              { src: 'https://img.rocket.new/generatedImages/rocket_gen_img_139727eb0-1772196098801.png', alt: 'Modern dental clinic interior with CEREC milling machine and advanced digital equipment', caption: 'CEREC Milling Suite', span: 'md:col-span-2' },
-              { src: 'https://img.rocket.new/generatedImages/rocket_gen_img_16c0b5e2b-1772973810197.png', alt: 'Dentist performing a comfortable dental procedure on a relaxed patient in a modern clinic', caption: 'Patient-First Care', span: '' },
-              { src: 'https://img.rocket.new/generatedImages/rocket_gen_img_1ecd0d2d8-1772311545694.png', alt: 'High-quality ceramic dental crown being precision-crafted using CAD/CAM technology', caption: 'Precision Ceramics', span: '' },
-              { src: 'https://img.rocket.new/generatedImages/rocket_gen_img_16a2d9342-1772079870209.png', alt: '3D CBCT scanner producing detailed imaging of dental structures for treatment planning', caption: '3D CBCT Imaging', span: 'md:col-span-2' },
-            ].map((img, i) => (
-              <div
-                key={i}
-                className={`au-reveal group relative rounded-3xl overflow-hidden ${img.span} ${i === 0 || i === 3 ? 'aspect-[16/9]' : 'aspect-square'}`}
-                style={{ opacity: 0, transform: 'translateY(30px) scale(0.97)', transition: 'all 0.8s cubic-bezier(0.22,1,0.36,1)', transitionDelay: `${i * 0.1}s` }}
-              >
+            { src: 'https://img.rocket.new/generatedImages/rocket_gen_img_139727eb0-1772196098801.png', alt: 'Modern dental clinic interior with CEREC milling machine and advanced digital equipment', caption: 'CEREC Milling Suite', span: 'md:col-span-2' },
+            { src: 'https://img.rocket.new/generatedImages/rocket_gen_img_16c0b5e2b-1772973810197.png', alt: 'Dentist performing a comfortable dental procedure on a relaxed patient in a modern clinic', caption: 'Patient-First Care', span: '' },
+            { src: "https://img.rocket.new/generatedImages/rocket_gen_img_19a4009bd-1765000247126.png", alt: 'High-quality ceramic dental crown being precision-crafted using CAD/CAM technology', caption: 'Precision Ceramics', span: '' },
+            { src: 'https://img.rocket.new/generatedImages/rocket_gen_img_16a2d9342-1772079870209.png', alt: '3D CBCT scanner producing detailed imaging of dental structures for treatment planning', caption: '3D CBCT Imaging', span: 'md:col-span-2' }].
+            map((img, i) =>
+            <div
+              key={i}
+              className={`au-reveal group relative rounded-3xl overflow-hidden ${img.span} ${i === 0 || i === 3 ? 'aspect-[16/9]' : 'aspect-square'}`}
+              style={{ opacity: 0, transform: 'translateY(30px) scale(0.97)', transition: 'all 0.8s cubic-bezier(0.22,1,0.36,1)', transitionDelay: `${i * 0.1}s` }}>
+              
                 <AppImage src={img.src} alt={img.alt} fill className="object-cover group-hover:scale-105 transition-transform duration-700" sizes="(max-width: 768px) 100vw, 50vw" />
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4">
                   <span className="px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-white text-xs font-bold">{img.caption}</span>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -1152,29 +1152,29 @@ function OurTechnologyPage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
               href="/#contact"
-              className="flex items-center gap-2 bg-accent text-white px-9 py-4 rounded-full font-bold text-base hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-xl shadow-accent/30"
-            >
+              className="flex items-center gap-2 bg-accent text-white px-9 py-4 rounded-full font-bold text-base hover:bg-accent/90 transition-all duration-200 hover:scale-105 shadow-xl shadow-accent/30">
+              
               <Icon name="CalendarDaysIcon" size={18} />
               Book Appointment
             </Link>
             <Link
               href="/about-us/our-story"
-              className="flex items-center gap-2 border border-white/20 text-white/80 px-9 py-4 rounded-full font-bold text-base hover:bg-white/10 transition-all duration-200"
-            >
+              className="flex items-center gap-2 border border-white/20 text-white/80 px-9 py-4 rounded-full font-bold text-base hover:bg-white/10 transition-all duration-200">
+              
               Our Story
               <Icon name="ArrowRightIcon" size={16} />
             </Link>
           </div>
         </div>
       </section>
-    </>
-  );
+    </>);
+
 }
 
 /* ─────────────────────────────────────────────
    MAIN EXPORT
 ───────────────────────────────────────────── */
-export default function AboutUsClient({ slug }: { slug: string }) {
+export default function AboutUsClient({ slug }: {slug: string;}) {
   return (
     <>
       <Header />
@@ -1182,6 +1182,6 @@ export default function AboutUsClient({ slug }: { slug: string }) {
         {slug === 'our-story' ? <OurStoryPage /> : <OurTechnologyPage />}
       </main>
       <Footer />
-    </>
-  );
+    </>);
+
 }

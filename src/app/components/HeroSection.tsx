@@ -3,10 +3,14 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import ToothDecoration from './ToothDecoration';
-
-const cyclingWords = ['Confident', 'Healthy', 'Radiant', 'Beautiful', 'Bright'];
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslations } from '@/lib/i18n';
 
 export default function HeroSection() {
+  const { language } = useLanguage();
+  const t = getTranslations(language);
+  const cyclingWords = t.hero.cyclingWords;
+
   const [wordIndex, setWordIndex] = useState(0);
   const [animClass, setAnimClass] = useState('word-in');
   const [mounted, setMounted] = useState(false);
@@ -24,7 +28,7 @@ export default function HeroSection() {
     return () => {
       if (intervalRef.current) clearInterval(intervalRef.current);
     };
-  }, []);
+  }, [cyclingWords.length]);
 
   return (
     <section
@@ -73,15 +77,13 @@ export default function HeroSection() {
 
       {/* Content */}
       <div className="relative z-10 max-w-5xl mx-auto text-center">
-        {/* Badge - removed */}
-
         {/* Main Heading */}
         <h1
           className="font-bold leading-[0.88] tracking-tighter mb-6 reveal-up"
           style={{ animationDelay: '0.2s' }}
         >
           <span className="block text-[clamp(3rem,9vw,7.5rem)] text-primary">
-            Your{' '}
+            {t.hero.headline1}{' '}
             <span className="inline-block relative">
               <span
                 className={`inline-block text-accent font-serif italic ${mounted ? animClass : ''}`}
@@ -91,10 +93,8 @@ export default function HeroSection() {
               </span>
             </span>
           </span>
-          <span
-            className="block text-[clamp(3rem,9vw,7.5rem)] text-primary"
-          >
-            Smile Starts Here.
+          <span className="block text-[clamp(3rem,9vw,7.5rem)] text-primary">
+            {t.hero.headline2}
           </span>
         </h1>
 
@@ -103,8 +103,7 @@ export default function HeroSection() {
           className="max-w-2xl mx-auto text-lg md:text-xl text-muted-foreground mb-12 leading-relaxed font-medium reveal-up"
           style={{ animationDelay: '0.35s' }}
         >
-          From same-day restorations to teledentistry, we make exceptional dental care
-          accessible, comfortable, and built around your schedule.
+          {t.hero.subtitle}
         </p>
 
         {/* CTAs */}
@@ -121,7 +120,7 @@ export default function HeroSection() {
             className="flex items-center gap-2 bg-primary text-white px-8 py-4 rounded-full text-base font-bold hover:bg-primary/90 transition-all duration-200 hover:scale-105 active:scale-95 shadow-lg shadow-primary/20"
           >
             <Icon name="CalendarDaysIcon" size={18} />
-            Book Appointment
+            {t.hero.bookAppointment}
           </a>
           <a
             href="#services"
@@ -131,7 +130,7 @@ export default function HeroSection() {
             }}
             className="flex items-center gap-2 bg-white text-primary px-8 py-4 rounded-full text-base font-bold border border-border hover:bg-secondary transition-all duration-200 hover:scale-105 active:scale-95 shadow-sm"
           >
-            Explore Services
+            {t.hero.exploreServices}
             <Icon name="ArrowRightIcon" size={16} />
           </a>
         </div>
@@ -141,11 +140,7 @@ export default function HeroSection() {
           className="flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12 reveal-up"
           style={{ animationDelay: '0.65s' }}
         >
-          {[
-            { value: '12,000+', label: 'Patients Treated' },
-            { value: '15 yrs', label: 'Clinical Experience' },
-            { value: '4.9★', label: 'Average Rating' },
-          ].map((stat) => (
+          {t.hero.stats.map((stat) => (
             <div key={stat.label} className="text-center">
               <div className="text-2xl md:text-3xl font-bold text-primary tracking-tight">
                 {stat.value}
@@ -157,7 +152,6 @@ export default function HeroSection() {
           ))}
         </div>
       </div>
-
     </section>
   );
 }

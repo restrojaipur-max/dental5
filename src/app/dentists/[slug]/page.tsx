@@ -9,6 +9,8 @@ import Icon from '@/components/ui/AppIcon';
 import ToothDecoration from '@/app/components/ToothDecoration';
 import { notFound } from 'next/navigation';
 import { use } from 'react';
+import { useLanguage } from '@/context/LanguageContext';
+import { getTranslations } from '@/lib/i18n';
 
 interface DentistData {
   slug: string;
@@ -41,7 +43,7 @@ const dentistsData: DentistData[] = [
   speciality: 'Implants & Complex Extractions',
   experience: '18 years',
   education: 'NUS Faculty of Dentistry, M.Orth RCS Edinburgh',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1c98cb21b-1766610740560.png",
+  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1ca0fc0ee-1777693277176.png",
   tags: ['Implants', 'Surgery', 'Oral Surgeon'],
   bio: 'Dr. Mei Lin Tan is our Principal Dentist and a highly respected oral surgeon with over 18 years of clinical experience. She completed her undergraduate dental degree at the National University of Singapore and went on to earn her Membership in Orthodontics from the Royal College of Surgeons Edinburgh. Known for her calm, reassuring manner and meticulous precision, Dr. Tan has helped thousands of patients regain confidence through transformative dental implant procedures and complex oral surgeries.',
   qualifications: [
@@ -149,7 +151,7 @@ const dentistsData: DentistData[] = [
   speciality: 'Whitening & Veneers',
   experience: '9 years',
   education: "King's College London, GDC Registered",
-  image: "https://images.unsplash.com/photo-1568048559799-acf9fed7606f",
+  image: "https://img.rocket.new/generatedImages/rocket_gen_img_1f57e31b7-1772996769740.png",
   tags: ['Cosmetic', 'Veneers', 'Whitening'],
   bio: "Dr. Sarah Lim trained at King's College London, one of the world's leading dental schools, and is registered with the General Dental Council (UK). With 9 years of experience in cosmetic and restorative dentistry, she has a keen artistic eye and a deep understanding of facial aesthetics. Dr. Lim is passionate about creating natural-looking smiles that complement each patient's unique features, using the latest materials and digital smile design technology.",
   qualifications: [
@@ -307,6 +309,8 @@ function RevealSection({ children, className = '', delay = 0 }: {children: React
 
 export default function DentistPage({ params }: {params: Promise<{slug: string;}>;}) {
   const { slug } = use(params);
+  const { language } = useLanguage();
+  const t = getTranslations(language);
   const dentist = dentistsData.find((d) => d.slug === slug);
 
   if (!dentist) notFound();
@@ -376,7 +380,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
             <div className="flex items-center gap-2 mb-8 flex-wrap">
               <Link href="/" className="text-white/40 hover:text-white/80 text-xs font-semibold uppercase tracking-wider transition-colors">Home</Link>
               <Icon name="ChevronRightIcon" size={12} className="text-white/25" />
-              <Link href="/#dentists" className="text-white/40 hover:text-white/80 text-xs font-semibold uppercase tracking-wider transition-colors">Our Dentists</Link>
+              <Link href="/#dentists" className="text-white/40 hover:text-white/80 text-xs font-semibold uppercase tracking-wider transition-colors">{t.nav.dentists}</Link>
               <Icon name="ChevronRightIcon" size={12} className="text-white/25" />
               <span className="text-accent text-xs font-semibold uppercase tracking-wider">{dentist.name}</span>
             </div>
@@ -407,7 +411,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                     <Icon name="ClockIcon" size={15} className="text-accent" />
                   </div>
                   <div>
-                    <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">Experience</p>
+                  <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">{t.dentistPage.experience}</p>
                     <p className="text-white font-bold text-sm">{dentist.experience}</p>
                   </div>
                 </div>
@@ -416,7 +420,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                     <Icon name="LanguageIcon" size={15} className="text-accent" />
                   </div>
                   <div>
-                    <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">Languages</p>
+                  <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">{t.dentistPage.languages}</p>
                     <p className="text-white font-bold text-sm">{dentist.languages.join(' · ')}</p>
                   </div>
                 </div>
@@ -425,7 +429,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                     <Icon name="CalendarDaysIcon" size={15} className="text-accent" />
                   </div>
                   <div>
-                    <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">Available</p>
+                  <p className="text-white/40 text-[10px] uppercase tracking-widest font-bold">{t.dentistPage.availability}</p>
                     <p className="text-white font-bold text-xs leading-snug max-w-[180px]">{dentist.availability}</p>
                   </div>
                 </div>
@@ -438,7 +442,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                   className="group inline-flex items-center gap-2.5 bg-accent text-white px-7 py-4 rounded-full font-bold text-sm hover:bg-accent/90 transition-all duration-300 hover:scale-105 active:scale-95 shadow-lg shadow-accent/30">
                   
                   <Icon name="CalendarDaysIcon" size={16} />
-                  Book with {dentist.name.split(' ')[1]}
+                  {t.dentistPage.bookWith} {dentist.name.split(' ')[1]}
                   <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
                 </a>
                 <a
@@ -455,8 +459,8 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
             <div className="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 sm:grid-cols-4 gap-6 max-w-xl">
               <AnimatedCounter value={dentist.stat1Value} label={dentist.stat1Label} />
               <AnimatedCounter value={dentist.stat2Value} label={dentist.stat2Label} />
-              <AnimatedCounter value={dentist.qualifications.length.toString()} label="Credentials" />
-              <AnimatedCounter value={dentist.languages.length.toString()} label="Languages" />
+              <AnimatedCounter value={dentist.qualifications.length.toString()} label={language === 'it' ? 'Credenziali' : 'Credentials'} />
+              <AnimatedCounter value={dentist.languages.length.toString()} label={t.dentistPage.languages} />
             </div>
           </div>
         </section>
@@ -515,7 +519,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                   <div className="absolute top-0 left-0 w-24 h-24 rounded-full bg-white/3 blur-xl" />
                   <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-accent mb-5">
                     <span className="w-4 h-px bg-accent" />
-                    Qualifications
+                    {t.dentistPage.qualifications}
                   </span>
                   <ul className="space-y-3 relative z-10">
                     {dentist.qualifications.map((q, i) =>
@@ -534,7 +538,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                   <div className="absolute -top-8 -right-8 w-32 h-32 rounded-full bg-accent/10 blur-xl" />
                   <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-primary mb-5">
                     <span className="w-4 h-px bg-primary/40" />
-                    Achievements
+                    {t.dentistPage.achievements}
                   </span>
                   <ul className="space-y-3 relative z-10">
                     {dentist.achievements.map((a, i) =>
@@ -561,14 +565,14 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
             <RevealSection>
               <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-5">
                 <span className="w-6 h-px bg-accent" />
-                Specialisations
+                {t.dentistPage.areasOfExpertise}
               </span>
               <h2 className="text-[clamp(2rem,5vw,3.2rem)] font-bold tracking-tighter text-primary mb-3 leading-tight">
-                Areas of{' '}
-                <span className="font-serif italic text-accent">expertise.</span>
+                {language === 'it' ? 'Aree di' : 'Areas of'}{' '}
+                <span className="font-serif italic text-accent">{language === 'it' ? 'competenza.' : 'expertise.'}</span>
               </h2>
               <p className="text-muted-foreground text-base mb-12 max-w-lg">
-                {dentist.name.split(' ')[1]} brings deep, focused knowledge across these clinical disciplines.
+                {dentist.name.split(' ')[1]} {language === 'it' ? 'porta una conoscenza approfondita in queste discipline cliniche.' : 'brings deep, focused knowledge across these clinical disciplines.'}
               </p>
             </RevealSection>
 
@@ -626,14 +630,14 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                 <div className="flex-1 text-center lg:text-left">
                   <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-5">
                     <span className="w-4 h-px bg-accent" />
-                    Book a Consultation
+                    {language === 'it' ? 'Prenota una Consulenza' : 'Book a Consultation'}
                   </span>
                   <h2 className="text-[clamp(2rem,5vw,3.4rem)] font-bold tracking-tighter text-white mb-4 leading-tight">
-                    Ready to meet<br />
+                    {language === 'it' ? 'Pronto a incontrare' : 'Ready to meet'}<br />
                     <span className="font-serif italic text-accent">{dentist.name.split(' ')[1]}?</span>
                   </h2>
                   <p className="text-white/55 text-base leading-relaxed max-w-md mx-auto lg:mx-0">
-                    {dentist.name.split(' ')[1]} will take the time to understand your needs and craft a personalised treatment plan just for you.
+                    {dentist.name.split(' ')[1]} {language === 'it' ? 'si prenderà il tempo per capire le tue esigenze e creare un piano di trattamento personalizzato per te.' : 'will take the time to understand your needs and craft a personalised treatment plan just for you.'}
                   </p>
                 </div>
 
@@ -643,7 +647,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                     className="group inline-flex items-center justify-center gap-2.5 bg-accent text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-accent/90 transition-all duration-300 hover:scale-105 active:scale-95 shadow-xl shadow-accent/30 whitespace-nowrap">
                     
                     <Icon name="CalendarDaysIcon" size={16} />
-                    Book Appointment
+                    {t.dentistPage.bookAppointment}
                     <span className="group-hover:translate-x-1 transition-transform duration-200">→</span>
                   </a>
                   <a
@@ -667,10 +671,10 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
             <RevealSection>
               <span className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-5">
                 <span className="w-6 h-px bg-accent" />
-                Our Team
+                {t.dentistPage.meetOurTeam}
               </span>
               <h2 className="text-[clamp(1.8rem,4vw,2.8rem)] font-bold tracking-tighter text-primary mb-12 leading-tight">
-                Meet the rest of the <span className="font-serif italic text-accent">team.</span>
+                {language === 'it' ? 'Incontra il resto del' : 'Meet the rest of the'} <span className="font-serif italic text-accent">{language === 'it' ? 'team.' : 'team.'}</span>
               </h2>
             </RevealSection>
 
@@ -708,7 +712,7 @@ export default function DentistPage({ params }: {params: Promise<{slug: string;}
                       <p className="text-xs text-white/60">{d.experience} experience</p>
 
                       <div className="mt-4 flex items-center justify-between">
-                        <span className="text-xs font-bold text-white/50 uppercase tracking-wider">View Profile</span>
+                        <span className="text-xs font-bold text-white/50 uppercase tracking-wider">{t.dentists.viewProfile}</span>
                         <div className="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center group-hover:bg-accent transition-all duration-300">
                           <Icon name="ArrowRightIcon" size={13} className="text-white transition-colors" />
                         </div>
